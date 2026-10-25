@@ -1,6 +1,7 @@
 from ucimlrepo import fetch_ucirepo 
 import pandas as pd 
 import numpy as np 
+
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
   
@@ -13,8 +14,10 @@ df : pd.DataFrame =  predict_students_dropout_and_academic_success.data.original
 # variable information 
 #print(predict_students_dropout_and_academic_success.variables) 
 
-#######################################################
+"""
+######################################################
 # STEP-1: Comprendre les données / Understand the data
+"""
 print(f'{" ":3}Name{" ":46}Type{" ":14}Min{" ":10}Max{" ":10}Name_Tanslate')
 dash = '-' * 150
 print(dash)
@@ -43,6 +46,8 @@ j=0
 for i in df.columns :
     print(f'{" ":3}{i:50}{(df[i].dtype)}{" ":10}{df[i].min():5}{" ":8}{df[i].max():5}{" ":^10}{trad[j]}')
     j = j+1
+
+print("\n\n\n")
 
 """
 RESULT :
@@ -86,4 +91,14 @@ RESULT :
    GDP                                               float64          -4.06         3.51          PIB
    Target                                            str          Dropout        Graduate          Objectif
 """
+
+"""
+######################################################
+# STEP-2.1: Analyse exploratoire
+"""
+
+print(df["Target"].value_counts(),"\n")
+
+for i in df.columns:
+    print(i,"\n",df[i].describe(),"\n")
 
