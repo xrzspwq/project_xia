@@ -106,3 +106,13 @@ print(df["Target"].value_counts(normalize=True) * 100, "\n")
 numeriques = [col for col in df.columns if type_variable(col) == "numerique"]
 print(df[numeriques].describe().T.round(2).to_string())
 
+# la correlation en tre les ar de faceon a ce que si cest 1 si lorsque une augmente lautre aussi et -1 si lune augmente lautre diminue et 0 si il mya pas de corrrelations  
+corr = df[numeriques].corr()
+print(corr.round(2).to_string())
+
+# affichage des var tres correle enre elle on aura besoin apres pour shap et lexplicabilite 
+for i in range(len(numeriques)):
+    for j in range(i + 1, len(numeriques)):
+        valeur = corr.iloc[i, j]
+        if abs(valeur) >=0.7:
+            print(numeriques[i], "<->", numeriques[j], ":", round(valeur, 2))
