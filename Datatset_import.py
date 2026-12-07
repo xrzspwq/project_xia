@@ -18,7 +18,6 @@ df : pd.DataFrame =  predict_students_dropout_and_academic_success.data.original
 ######################################################
 # STEP-1: Comprendre les données / Understand the data
 """
-#print(f'{" ":3}Name{","}Type{", "}Min{", "}Max{","}Name_Tanslate')
 dash = '-' * 150
 print(dash)
 
@@ -61,65 +60,49 @@ datamean = {
     "GDP": ["PIB", "float64", "-4.06", "3.51", "PIB"],
     "Target": ["Objectif. Le problème est formulé comme une tâche de classification à trois catégories (abandon, inscrit, diplômé) à la fin de la durée normale de la formation", "str", "Dropout", "Graduate", "Objectif"],
 }
-
-
-#j=0
-#for i in df.columns :
-#    print(f'{" ":3}{i}{", "}{(datamean[i][0])}{",":10}{datamean[i][1]:5}{" ":8}{datamean[i][2]:5}{" ":^10}{datamean[i][3]}')
-#    j = j+1
+#classement des var soit categorielle binaire ou ordinale
+CATEGORIELLE = ["Marital Status", "Application mode", "Course", "Previous qualification",
+                 "Nacionality", "Mother's qualification", "Father's qualification",
+                 "Mother's occupation", "Father's occupation"]
+BINAIRE = ["Daytime/evening attendance", "Displaced", "Educational special needs", "Debtor",
+            "Tuition fees up to date", "Gender", "Scholarship holder", "International"]
+ORDINALE = ["Application order"]
 
 print("\n\n\n")
 
-"""
-RESULT :
-   Name                                              Type              Min          Max          Name_Tanslate
-------------------------------------------------------------------------------------------------------------------------------------------------------
-   Marital Status                                    int64              1            6          Situation matrimoniale
-   Application mode                                  int64              1           57          Mode d'inscription
-   Application order                                 int64              0            9          Ordre d'inscription
-   Course                                            int64             33         9991          Filière
-   Daytime/evening attendance                        int64              0            1          Fréquentation en journée/en soirée
-   Previous qualification                            int64              1           43          Diplôme antérieur
-   Previous qualification (grade)                    float64           95.0        190.0          Diplôme antérieur (niveau)
-   Nacionality                                       int64              1          109          Nationalité
-   Mother's qualification                            int64              1           44          Diplôme de la mère
-   Father's qualification                            int64              1           44          Diplôme du père
-   Mother's occupation                               int64              0          194          Profession de la mère
-   Father's occupation                               int64              0          195          Profession du père
-   Admission grade                                   float64           95.0        190.0          Note d'admission
-   Displaced                                         int64              0            1          Personne déplacée
-   Educational special needs                         int64              0            1          Besoins éducatifs particuliers
-   Debtor                                            int64              0            1          Débiteur
-   Tuition fees up to date                           int64              0            1          Frais de scolarité à jour
-   Gender                                            int64              0            1          Sexe
-   Scholarship holder                                int64              0            1          Boursier
-   Age at enrollment                                 int64             17           70          Âge à l'inscription
-   International                                     int64              0            1          Étudiant international
-   Curricular units 1st sem (credited)               int64              0           20          Unités d'enseignement 1er semestre (valorisées)
-   Curricular units 1st sem (enrolled)               int64              0           26          Unités d'enseignement 1er semestre (inscrites)
-   Curricular units 1st sem (evaluations)            int64              0           45          Unités d'enseignement du 1er semestre (évaluations)
-   Curricular units 1st sem (approved)               int64              0           26          Unités d'enseignement du 1er semestre (validées)
-   Curricular units 1st sem (grade)                  float64            0.0        18.875          Unités d'enseignement du 1er semestre (note)
-   Curricular units 1st sem (without evaluations)    int64              0           12          Unités d'enseignement du 1er semestre (sans évaluations)
-   Curricular units 2nd sem (credited)               int64              0           19          Unités d'enseignement du 2e semestre (valorisées)
-   Curricular units 2nd sem (enrolled)               int64              0           23          Unités d'enseignement du 2e semestre (inscriptions)
-   Curricular units 2nd sem (evaluations)            int64              0           33          Unités d'enseignement du 2e semestre (évaluations)
-   Curricular units 2nd sem (approved)               int64              0           20          Unités d'enseignement du 2e semestre (approuvées)
-   Curricular units 2nd sem (grade)                  float64            0.0        18.57142857          Unités d'enseignement du 2e semestre (notes)
-   Curricular units 2nd sem (without evaluations)    int64              0           12          Unités d'enseignement du 2e semestre (sans évaluations)
-   Unemployment rate                                 float64            7.6         16.2          Taux de chômage
-   Inflation rate                                    float64           -0.8          3.7          Taux d'inflation
-   GDP                                               float64          -4.06         3.51          PIB
-   Target                                            str          Dropout        Graduate          Objectif
-"""
+def type_variable(col):
+    if col in CATEGORIELLE: return "categorielle nominale"
+    if col in BINAIRE:      return "binaire"
+    if col in ORDINALE:     return "ordinale"
+    if col == "Target":      return "cible (3 classes)"
+    return "numerique"
+#tab recap
+lignes = []
+for col, (sens, _, _, _, nom) in datamean.items():       
+    sens = sens.replace("degree", "licence")
+    t = type_variable(col)
+    s = df[col]
+    plage = f"{round(s.min(),2)} – {round(s.max(),2)}" if t == "numerique" else f"{s.nunique()} modalités"
+    lignes.append({"variable": col, "nom_fr": nom, "type": t,
+                   "plage": plage, "signification": sens})
+#on save le tableau en csvet on laffiche 
+tab = pd.DataFrame(lignes)
+tab.to_csv("etape1_dic.csv", index=False)
+print(tab[["variable", "nom_fr", "type", "plage"]].to_string())
 
+# Test sur la moyenne a 0 genre a ce que cest vraiment 0 ou juste il ya ops de note 
+g = df["Curricular units 1st sem (grade)"]
+print("\nMoyenne = 0 :", (g == 0).sum())
+print("Moyenne entre 0 et 10 :", ((g > 0) & (g < 10)).sum())
 """
 ######################################################
 # STEP-2.1: Analyse exploratoire
 """
+# combien detudiant dans chaque classe en nombre et en % pour voir si il ya un desequilibre 
+print(df["Target"].value_counts(), "\n")
+print(df["Target"].value_counts(normalize=True) * 100, "\n")
 
-print(df["Target"].value_counts(),"\n")
-
-for i in df.columns:
-    print(i,"\n",df[i].describe(),"\n")
+#Stat min max moyenne mais juste pou r les var numerique 
+numeriques = [col for col in df.columns if type_variable(col) == "numerique"]
+print(df[numeriques].describe().T.round(2).to_string())
 
