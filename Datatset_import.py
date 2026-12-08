@@ -119,11 +119,18 @@ for i in range(len(numeriques)):
         if abs(valeur) >=0.7:
             print(numeriques[i], "<->", numeriques[j], ":", round(valeur, 2))
 
+#les var en francais pour avoir la mat en fra pour le rapport
+noms_fr = {col: datamean[col][4] for col in numeriques}
+corr_fr = corr.rename(index=noms_fr, columns=noms_fr)
+
+# on va cache le triangle du haut vu que la matrice est symetrique 
+masque = np.triu(np.ones_like(corr_fr, dtype=bool))
 
 # on affiiche la matrice de corrélation en image heatmap plus c'est rouge plus c'est 1 plus cest bleu plus c'est -1 blanc 0 
 plt.figure(figsize=(14, 11))                    
 sns.heatmap(
-    corr,                                       
+    corr_fr,  
+    mask=masque,                                     
     cmap="coolwarm",                            
     vmin=-1, vmax=1, center=0,                   
     annot=True, fmt=".1f",                      
@@ -132,4 +139,4 @@ sns.heatmap(
 )
 plt.title("matrice de correlation des variables numeriques")
 plt.tight_layout()                               
-plt.savefig("mat_corr.png", dpi=150)                                        
+plt.savefig("bas_mat_corr_fr.png", dpi=150)                                        
