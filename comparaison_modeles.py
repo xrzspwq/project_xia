@@ -1,0 +1,51 @@
+"""
+######################################################
+# STEP-3: Comparaison de modèles
+
+
+
+
+LISER LES COMMENTAIRE AVANT D"AJOUTER D"AUTRE MODELES SVPPPPPPPPPP
+
+N'UTILISER PAS X ET Y_TESTT
+
+SI VOUS UTILISER UN MODEL OU IL FAUT DES DONNES NORMLALISER UTILISER encodeur_normalise plutot que encodeur
+
+UTILISER class_weight="balanced" quand  desequilibre des donees 
+
+utiliser un random_state qui est a 42 ne changer pas pur vos models le prof l'a dit dans le sujet 
+ET jai mis une var de cross valiation directement cest cv  voius la reutiliser directement pour vos modeles donc vous avez meme pas loccas de le changer 
+
+DOCN SI VOUS VOULER AJOUTER UN MODLES JUSTE VOUS FAITE VOTRE IMPORT VOUS AJOUTER UN PIPLINE ET VOUS UTILISEER LA FONCTION EVALUER DIRECT  
+"""
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.linear_model import LogisticRegression
+from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
+
+#validation croise stratifie 5 folds mme graine 42 
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+""" AJOUTER LE PIPLINE DE VOTRE MODLES ICI """
+#regression logistique
+reg_log = Pipeline([
+    ("pretraitement", encodeur_normalise),
+    ("modele", LogisticRegression(class_weight="balanced", max_iter=2000, random_state=42)),
+])
+
+#evaluation par validation croisee ON FAIT CA juste sur le train 
+"""Évalue un modele par validation croise  et affiche les score"""
+def evaluer(nom, pipeline):
+    score = cross_validate(pipeline, X_train, y_train, cv=cv, scoring=["f1_macro", "accuracy"])
+    print("\n" + "=" * 60)
+    print(nom)
+    print("F1 macro par pli :", score["test_f1_macro"].round(3))
+    print(f"F1 macro moyen : {score['test_f1_macro'].mean():.3f} (± {score['test_f1_macro'].std():.3f})")
+    print(f"Exactitude moyenne : {score['test_accuracy'].mean():.3f}")
+    return score
+
+
+
+"""UTILISER DIRRECTEMENT LA FONCTION AVEC VOS MODELEDS a MOIN QUE VOUS VOULER AJOUTER DAUTRE PRINT MAIS BON"""
+#evaluations des modles 
+evaluer("Régression logistique", reg_log)
