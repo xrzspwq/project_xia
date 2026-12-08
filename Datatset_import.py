@@ -6,6 +6,7 @@ import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.utils.class_weight import compute_class_weight
 
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
@@ -200,3 +201,11 @@ avant = X_train["Admission grade"]
 apres = encodeur_normalise.named_transformers_["numeriques"].transform(X_train[ORDINALE + numeriques])[:, col + 1]
 print(f"Note d'admission AVANT : moyenne = {avant.mean():.2f}, écart-type = {avant.std():.2f}")
 print(f"Note d'admission APRÈS : moyenne = {apres.mean():.2f}, écart-type = {apres.std():.2f}")
+
+#desequilibre des classes on calcule le poids que balanced donnera a chaque classe plus une classe est rare plus son poids est grand 
+#enfaite si on utiliser smote qui va dans notre cas creer des utudiant artificielle avec un genre de momienne pour chaque valeurmais avec nos donne ca pourrais crer des var impossible ce qui va crer un prob plus tard poour lexplicabilite
+#donc je prefere utiliser class_weight="balanced",
+classes = np.unique(y_train)
+poids = compute_class_weight(class_weight="balanced", classes=classes, y=y_train)
+for c, p in zip(classes, poids):
+    print(f"{c} : poids = {p:.2f}")
