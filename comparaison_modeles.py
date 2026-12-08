@@ -22,7 +22,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.linear_model import LogisticRegression
 from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
-
+from sklearn.neural_network import MLPClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
@@ -32,6 +34,15 @@ reg_log = Pipeline([
     ("pretraitement", encodeur_normalise),
     ("modele", LogisticRegression(class_weight="balanced", max_iter=2000, random_state=42)),
 ])
+#reseau de neurone 
+mlp = Pipeline([("pretraitement", encodeur_normalise), 
+                ("modele",MLPClassifier(max_iter=1000, random_state=42))])
+#les k plus proche voisin
+knn = Pipeline([("pretraitement", encodeur_normalise), 
+                ("modele", KNeighborsClassifier())])
+#svm a noyeau RBF
+svm = Pipeline([("pretraitement", encodeur_normalise),
+                ("modele", SVC(kernel="rbf", class_weight="balanced", probability=True, random_state=42))])
 
 #evaluation par validation croisee ON FAIT CA juste sur le train 
 """Évalue un modele par validation croise  et affiche les score"""
@@ -49,3 +60,6 @@ def evaluer(nom, pipeline):
 """UTILISER DIRRECTEMENT LA FONCTION AVEC VOS MODELEDS a MOIN QUE VOUS VOULER AJOUTER DAUTRE PRINT MAIS BON"""
 #evaluations des modles 
 evaluer("Régression logistique", reg_log)
+evaluer("MLP", mlp)
+evaluer("KNN", knn)
+evaluer("SVM", svm)
