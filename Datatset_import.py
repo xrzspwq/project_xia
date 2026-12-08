@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np 
 import matplotlib.pyplot as plt
 import seaborn as sns
+from sklearn.model_selection import train_test_split
 
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
@@ -140,3 +141,20 @@ sns.heatmap(
 plt.title("matrice de correlation des variables numeriques")
 plt.tight_layout()                               
 plt.savefig("bas_mat_corr_fr.png", dpi=150)                                        
+
+"""
+######################################################
+# STEP-2.2 = pretraitement 
+"""
+
+# X ces les les 36 variables explicatives et y leresultat
+X = df.drop(columns=["Target"])
+y = df["Target"]
+
+#on decoupe avec le rartio 70 % entraînement 30 % test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, stratify=y, random_state=42)
+
+#on verifie que on a les meme proportion dans train et test 
+print("Taille train :", len(X_train), "| Taille test :", len(X_test))
+print("\nProportions train (%) :\n", (y_train.value_counts(normalize=True) * 100).round(1))
+print("\nProportions test (%) :\n", (y_test.value_counts(normalize=True) * 100).round(1))
