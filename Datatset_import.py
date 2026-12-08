@@ -4,7 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split
-
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
   
@@ -158,3 +159,21 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, strati
 print("Taille train :", len(X_train), "| Taille test :", len(X_test))
 print("\nProportions train (%) :\n", (y_train.value_counts(normalize=True) * 100).round(1))
 print("\nProportions test (%) :\n", (y_test.value_counts(normalize=True) * 100).round(1))
+
+#on va traiter chaque type de variable diffremment car il ya des var qui vont fausse le traitement 
+# si cest catgorielle une colonne 0/1 par modalite genre comme par exemple course cest 9119 dont des code de cours pas des quantite on urilise la methode one-hot 
+# si il ya moins de 20 etudiant ils sont regroupes en autre en utilisatn min_frequency vu que si on fait pas ca on va avoir beaucoup trop de colonne en plus
+# Si une modalite inconnue apparaît dans le test elle va dans uatre car sinon ca plante 
+encodeur = ColumnTransformer([
+    ("categorielles",
+     OneHotEncoder(min_frequency=20, handle_unknown="infrequent_if_exist", sparse_output=False),
+     CATEGORIELLE),
+    ("autres", "passthrough", BINAIRE + ORDINALE + numeriques),
+])
+
+# L'encodeur apprend les modalite sur le train puis on l'applique au train et au test on apprend pas sur le test quoi 
+X_train_enc = encodeur.fit_transform(X_train)
+X_test_enc = encodeur.transform(X_test)
+
+print("Colonnes avant encodage :", X_train.shape[1])
+print("Colonnes après encodage :", X_train_enc.shape[1])
