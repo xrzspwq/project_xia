@@ -5,7 +5,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
   
@@ -177,3 +178,25 @@ X_test_enc = encodeur.transform(X_test)
 
 print("Colonnes avant encodage :", X_train.shape[1])
 print("Colonnes après encodage :", X_train_enc.shape[1])
+
+# normalisation les variables numériques n'ont pas tous la meme echelle  on utilise StandardScaler ca les ramene à moyenne 0 et ecart-type 1 pour que on puisse les comparer 
+# on va utiliser ca pour certin modeles RL, MLPI , kNN mais pas pour les arbres vu que ils comparent les seuils
+# on ne normalise que les var numeriques et l'ordinale les colonnes 0/1 restent telles quelle
+encodeur_normalise = ColumnTransformer([
+    ("categorielles",
+     OneHotEncoder(min_frequency=20, handle_unknown="infrequent_if_exist", sparse_output=False),
+     CATEGORIELLE),
+    ("binaires", "passthrough", BINAIRE),
+    ("numeriques", StandardScaler(), ORDINALE + numeriques),
+])
+
+#pour l'encodageon apprend juste sur le train meme logique que en haut
+X_train_norm = encodeur_normalise.fit_transform(X_train)
+X_test_norm = encodeur_normalise.transform(X_test)
+
+#on verifie comme meme la note d'admission avant et apres normalisation pour verrifier que StandardSCaler fait ce que on veut 
+col = numeriques.index("Admission grade")
+avant = X_train["Admission grade"]
+apres = encodeur_normalise.named_transformers_["numeriques"].transform(X_train[ORDINALE + numeriques])[:, col + 1]
+print(f"Note d'admission AVANT : moyenne = {avant.mean():.2f}, écart-type = {avant.std():.2f}")
+print(f"Note d'admission APRÈS : moyenne = {apres.mean():.2f}, écart-type = {apres.std():.2f}")
