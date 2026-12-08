@@ -21,6 +21,8 @@ DOCN SI VOUS VOULER AJOUTER UN MODLES JUSTE VOUS FAITE VOTRE IMPORT VOUS AJOUTER
 from sklearn.pipeline import Pipeline
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
 from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
 from sklearn.neural_network import MLPClassifier
 from sklearn.neighbors import KNeighborsClassifier
@@ -29,6 +31,15 @@ from sklearn.svm import SVC
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 """ AJOUTER LE PIPLINE DE VOTRE MODLES ICI """
+
+model_trad = {
+    "LogisticRegression":"regression logistique",
+    "DecisionTreeClassifier":"Arbre de décision",
+    "MLPClassifier":"Reseau de neurone",
+    "KNeighborsClassifier":"Les k plus proche voisin",
+    "SVC":"SVM a noyeau RBF",
+    "RandomForestClassifier":"Forêt aléatoire",
+}
 #regression logistique
 reg_log = Pipeline([
     ("pretraitement", encodeur_normalise),
@@ -44,12 +55,26 @@ knn = Pipeline([("pretraitement", encodeur_normalise),
 svm = Pipeline([("pretraitement", encodeur_normalise),
                 ("modele", SVC(kernel="rbf", class_weight="balanced", probability=True, random_state=42))])
 
+#Arbre de décision
+DTreeC = Pipeline([
+    ("pretraitement", encodeur),
+    ("modele", DecisionTreeClassifier(class_weight="balanced",random_state=42)),
+])
+
+#Forêt aléatoire
+RForestC = Pipeline([
+    ("pretraitement", encodeur),
+    ("modele",RandomForestClassifier(class_weight="balanced",random_state=42)),
+])
+
+
 #evaluation par validation croisee ON FAIT CA juste sur le train 
 """Évalue un modele par validation croise  et affiche les score"""
-def evaluer(nom, pipeline):
+def evaluer(pipeline):
+    global model_trad
     score = cross_validate(pipeline, X_train, y_train, cv=cv, scoring=["f1_macro", "accuracy"])
     print("\n" + "=" * 60)
-    print(nom)
+    print(model_trad[type(pipeline.steps[1][1]).__name__])
     print("F1 macro par pli :", score["test_f1_macro"].round(3))
     print(f"F1 macro moyen : {score['test_f1_macro'].mean():.3f} (± {score['test_f1_macro'].std():.3f})")
     print(f"Exactitude moyenne : {score['test_accuracy'].mean():.3f}")
@@ -59,7 +84,7 @@ def evaluer(nom, pipeline):
 
 """UTILISER DIRRECTEMENT LA FONCTION AVEC VOS MODELEDS a MOIN QUE VOUS VOULER AJOUTER DAUTRE PRINT MAIS BON"""
 #evaluations des modles 
-evaluer("Régression logistique", reg_log)
-evaluer("MLP", mlp)
-evaluer("KNN", knn)
-evaluer("SVM", svm)
+evaluer( reg_log)
+evaluer(mlp)
+evaluer(knn)
+evaluer(svm)
