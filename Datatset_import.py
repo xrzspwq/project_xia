@@ -1,6 +1,8 @@
 from ucimlrepo import fetch_ucirepo 
 import pandas as pd 
 import numpy as np 
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
@@ -116,3 +118,18 @@ for i in range(len(numeriques)):
         valeur = corr.iloc[i, j]
         if abs(valeur) >=0.7:
             print(numeriques[i], "<->", numeriques[j], ":", round(valeur, 2))
+
+
+# on affiiche la matrice de corrélation en image heatmap plus c'est rouge plus c'est 1 plus cest bleu plus c'est -1 blanc 0 
+plt.figure(figsize=(14, 11))                    
+sns.heatmap(
+    corr,                                       
+    cmap="coolwarm",                            
+    vmin=-1, vmax=1, center=0,                   
+    annot=True, fmt=".1f",                      
+    annot_kws={"size": 7},                      
+    square=True                                 
+)
+plt.title("matrice de correlation des variables numeriques")
+plt.tight_layout()                               
+plt.savefig("mat_corr.png", dpi=150)                                        
