@@ -31,11 +31,12 @@ from sklearn.calibration import CalibratedClassifierCV
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.metrics import make_scorer, recall_score
+import pandas as pd
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
-#on calcule le rappele pour chauqe class detudiant donc parmis les etudiant de chaque de chaque classe combien nos modeles retrouve 
+#on calcule le rappel pour chauqe class detudiant donc parmis les etudiant de chaque de chaque classe combien nos modeles retrouve 
 scorers = {
     "f1_macro": "f1_macro",
     "accuracy": "accuracy",
@@ -43,6 +44,9 @@ scorers = {
     "rappel_enrolled": make_scorer(recall_score, labels=["Enrolled"], average="macro"),
     "rappel_graduate": make_scorer(recall_score, labels=["Graduate"], average="macro"),
 }
+
+#liste qui va stocker les resultat a chaque appel a evaluer 
+resultats = []
 
 #ca cest pour la regression lineaire 
 #alr laregression lineaire ne predit pas une classe mais plutot un nbr donc 
@@ -131,6 +135,18 @@ def evaluer(pipeline):
     #temps moyen que ca prend par pli en seconde sur mon pc 
     print(f"Temps entrainement : {score['fit_time'].mean():.3f} s")
     print(f"Temps inference    : {score['score_time'].mean():.3f} s")
+    # on range les moyennes dans la liste pour le recap
+    resultats.append({
+        "modele": model_trad[type(pipeline.steps[1][1]).__name__],
+        "f1_macro": score["test_f1_macro"].mean(),
+        "f1_ecart_type": score["test_f1_macro"].std(),
+        "exactitude": score["test_accuracy"].mean(),
+        "rappel_dropout": score["test_rappel_dropout"].mean(),
+        "rappel_enrolled": score["test_rappel_enrolled"].mean(),
+        "rappel_graduate": score["test_rappel_graduate"].mean(),
+        "temps_entrainement_s": score["fit_time"].mean(),
+        "temps_inference_s": score["score_time"].mean(),
+    })
     return score
 
 
@@ -145,3 +161,10 @@ evaluer(DTreeC)
 evaluer(RForestC)
 evaluer(boosting)
 evaluer(reg_lin)
+
+
+#tab recap trie du meilleur f1 au moins bien
+tableau = pd.DataFrame(resultats).sort_values("f1_macro", ascending=False).round(3)
+print("\n" + "=" * 60)
+print(tableau.to_string(index=False))
+tableau.to_csv("etape3_comparaison.csv", index=False)
