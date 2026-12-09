@@ -30,10 +30,19 @@ from sklearn.svm import SVC
 from sklearn.calibration import CalibratedClassifierCV
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
-
+from sklearn.metrics import make_scorer, recall_score
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+#on calcule le rappele pour chauqe class detudiant donc parmis les etudiant de chaque de chaque classe combien nos modeles retrouve 
+scorers = {
+    "f1_macro": "f1_macro",
+    "accuracy": "accuracy",
+    "rappel_dropout":  make_scorer(recall_score, labels=["Dropout"],  average="macro"),
+    "rappel_enrolled": make_scorer(recall_score, labels=["Enrolled"], average="macro"),
+    "rappel_graduate": make_scorer(recall_score, labels=["Graduate"], average="macro"),
+}
 
 #ca cest pour la regression lineaire 
 #alr laregression lineaire ne predit pas une classe mais plutot un nbr donc 
@@ -107,12 +116,21 @@ reg_lin = Pipeline([("pretraitement", encodeur_normalise),
 """Évalue un modele par validation croise  et affiche les score"""
 def evaluer(pipeline):
     global model_trad
-    score = cross_validate(pipeline, X_train, y_train, cv=cv, scoring=["f1_macro", "accuracy"])
+    # on modifie la liste des veriffication a chaque pli par un dictionnaire scorrers pour pouvoir aussi 
+    # verrifier le rappel de chaque classe 
+    score = cross_validate(pipeline, X_train, y_train, cv=cv, scoring=scorers)
     print("\n" + "=" * 60)
     print(model_trad[type(pipeline.steps[1][1]).__name__])
     print("F1 macro par pli :", score["test_f1_macro"].round(3))
     print(f"F1 macro moyen : {score['test_f1_macro'].mean():.3f} (± {score['test_f1_macro'].std():.3f})")
     print(f"Exactitude moyenne : {score['test_accuracy'].mean():.3f}")
+    # rappel par class moyenne pour les 5 pli
+    print(f"Rappel Dropout  : {score['test_rappel_dropout'].mean():.3f}")
+    print(f"Rappel Enrolled : {score['test_rappel_enrolled'].mean():.3f}")
+    print(f"Rappel Graduate : {score['test_rappel_graduate'].mean():.3f}")
+    #temps moyen que ca prend par pli en seconde sur mon pc 
+    print(f"Temps entrainement : {score['fit_time'].mean():.3f} s")
+    print(f"Temps inference    : {score['score_time'].mean():.3f} s")
     return score
 
 
