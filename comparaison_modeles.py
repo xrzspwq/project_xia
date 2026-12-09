@@ -40,7 +40,7 @@ model_trad = {
     "DecisionTreeClassifier":"Arbre de décision",
     "MLPClassifier":"Reseau de neurone",
     "KNeighborsClassifier":"Les k plus proche voisin",
-    "SVC":"SVM a noyeau RBF",
+    "CalibratedClassifierCV": "SVM a noyeau RBF",
     "RandomForestClassifier":"Forêt aléatoire",
 }
 #regression logistique
