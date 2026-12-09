@@ -20,7 +20,7 @@ DOCN SI VOUS VOULER AJOUTER UN MODLES JUSTE VOUS FAITE VOTRE IMPORT VOUS AJOUTER
 """
 from sklearn.pipeline import Pipeline
 from sklearn.model_selection import StratifiedKFold, cross_validate
-from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import LogisticRegression , LinearRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
 from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
@@ -28,12 +28,30 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 from sklearn.calibration import CalibratedClassifierCV
+import numpy as np
+from sklearn.base import BaseEstimator, ClassifierMixin
 
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
-""" AJOUTER LE PIPLINE DE VOTRE MODLES ICI """
+#ca cest pour la regression lineaire 
+#alr laregression lineaire ne predit pas une classe mais plutot un nbr donc 
+#on traduit la cible en nombre soit 0 1 2  puis fait un arondit la prediction pour retrouver une classe
+class RegLinClassifieur(ClassifierMixin, BaseEstimator):
+    ordre = ["Dropout", "Enrolled", "Graduate"]  
+    #dropout =0 enrolled =1 graduate =2 
+    def fit(self, X, y):
+        self.classes_ = np.array(self.ordre)
+        y_num = np.array([self.ordre.index(c) for c in y])  
+        self.reg_ = LinearRegression().fit(X, y_num)
+        return self
+
+    def predict(self, X):
+        y_num = np.round(self.reg_.predict(X))        
+        y_num = np.clip(y_num, 0, 2).astype(int)    
+        return self.classes_[y_num]                  
+
 
 model_trad = {
     "LogisticRegression":"regression logistique",
@@ -43,7 +61,10 @@ model_trad = {
     "CalibratedClassifierCV": "SVM a noyeau RBF",
     "RandomForestClassifier":"Forêt aléatoire",
     "HistGradientBoostingClassifier": "Gradient boosting",
+    "RegLinClassifieur": "Régression linéaire",
 }
+
+""" AJOUTER LE PIPLINE DE VOTRE MODLES ICI """
 #regression logistique
 reg_log = Pipeline([
     ("pretraitement", encodeur_normalise),
@@ -78,6 +99,9 @@ boosting = Pipeline([
     ("modele", HistGradientBoostingClassifier(class_weight="balanced", random_state=42)),
 ])
 
+#regression lineaire
+reg_lin = Pipeline([("pretraitement", encodeur_normalise),
+                     ("modele", RegLinClassifieur())])
 
 #evaluation par validation croisee ON FAIT CA juste sur le train 
 """Évalue un modele par validation croise  et affiche les score"""
@@ -102,3 +126,4 @@ evaluer(svm)
 evaluer(DTreeC)
 evaluer(RForestC)
 evaluer(boosting)
+evaluer(reg_lin)
