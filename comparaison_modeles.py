@@ -22,7 +22,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
 from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
 from sklearn.neural_network import MLPClassifier
 from sklearn.neighbors import KNeighborsClassifier
@@ -42,6 +42,7 @@ model_trad = {
     "KNeighborsClassifier":"Les k plus proche voisin",
     "CalibratedClassifierCV": "SVM a noyeau RBF",
     "RandomForestClassifier":"Forêt aléatoire",
+    "HistGradientBoostingClassifier": "Gradient boosting",
 }
 #regression logistique
 reg_log = Pipeline([
@@ -71,6 +72,12 @@ RForestC = Pipeline([
     ("modele",RandomForestClassifier(class_weight="balanced",random_state=42)),
 ])
 
+#gradient boosting 
+boosting = Pipeline([
+    ("pretraitement", encodeur),
+    ("modele", HistGradientBoostingClassifier(class_weight="balanced", random_state=42)),
+])
+
 
 #evaluation par validation croisee ON FAIT CA juste sur le train 
 """Évalue un modele par validation croise  et affiche les score"""
@@ -94,3 +101,4 @@ evaluer(knn)
 evaluer(svm)
 evaluer(DTreeC)
 evaluer(RForestC)
+evaluer(boosting)
