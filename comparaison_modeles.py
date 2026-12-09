@@ -27,6 +27,9 @@ from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
 from sklearn.neural_network import MLPClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
+from sklearn.calibration import CalibratedClassifierCV
+
+
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
@@ -53,8 +56,9 @@ knn = Pipeline([("pretraitement", encodeur_normalise),
                 ("modele", KNeighborsClassifier())])
 #svm a noyeau RBF
 svm = Pipeline([("pretraitement", encodeur_normalise),
-                ("modele", SVC(kernel="rbf", class_weight="balanced", probability=True, random_state=42))])
-
+                ("modele", CalibratedClassifierCV(
+                    SVC(kernel="rbf", class_weight="balanced", random_state=42),
+                    ensemble=False))])
 #Arbre de décision
 DTreeC = Pipeline([
     ("pretraitement", encodeur),
