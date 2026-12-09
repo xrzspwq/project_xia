@@ -5,7 +5,7 @@ meme cv et meme critere (F1 macro) que comparaison_modeles.py, train uniquement
 """
 from sklearn.model_selection import GridSearchCV
 from Datatset_import import X_train, y_train
-from comparaison_modeles import cv, mlp ,RForestC
+from comparaison_modeles import cv, mlp ,RForestC,DTreeC 
 
 # espace explore pour le mlp toutes les combinaisons sont teste
 # MLP tour 3 meilleur F1 0.701 pour l'instant
@@ -39,3 +39,20 @@ recherche_foret.fit(X_train, y_train)
 print("\n" + "=" * 60)
 print("Meilleurs hyperparametres foret :", recherche_foret.best_params_)
 print(f"Meilleur F1 macro : {recherche_foret.best_score_:.3f}")
+
+######################################################
+#Arbre de décision
+param_grid_tree = {
+    "modele__criterion": ["gini", "entropy"],
+    "modele__max_depth": [7, 10, 15,25,30],# 7 10 5 
+    "modele__min_samples_leaf": [5, 10, 15,25,30],# 10 5
+    "modele__min_samples_split": [2, 18, 19, 20,30],# 2 20
+    "modele__max_features": [None, "sqrt", "log2"],
+    "modele__class_weight": [None, "balanced"],
+}
+
+recherche_tree_hp = GridSearchCV(DTreeC,param_grid=param_grid_tree, cv=cv, scoring="f1_macro",refit=True,n_jobs=-1)
+recherche_tree_hp.fit(X= X_train, y= y_train)
+print("Meilleurs hyperparametres Arbre :",recherche_tree_hp.best_params_)
+print("\n" + "=" * 60)
+print(f"Meilleur F1 macro : {recherche_tree_hp.best_score_:.3f}")        
