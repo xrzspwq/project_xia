@@ -1,0 +1,9 @@
+modele,f1_macro,f1_ecart_type,exactitude,rappel_dropout,rappel_enrolled,rappel_graduate,temps_entrainement_s,temps_inference_s
+Forêt aléatoire,0.711,0.009,0.766,0.754,0.493,0.873,0.25,0.017
+regression logistique,0.704,0.01,0.748,0.736,0.581,0.815,2.803,0.034
+Gradient boosting,0.703,0.018,0.764,0.759,0.457,0.877,0.765,0.017
+SVM a noyeau RBF,0.703,0.013,0.764,0.743,0.468,0.884,1.622,0.1
+Régression linéaire,0.675,0.008,0.706,0.609,0.694,0.772,0.019,0.01
+Reseau de neurone,0.671,0.019,0.742,0.758,0.381,0.862,2.499,0.017
+Arbre de décision,0.618,0.019,0.679,0.7,0.385,0.77,0.031,0.014
+Les k plus proche voisin,0.615,0.016,0.699,0.672,0.295,0.862,0.008,0.031
