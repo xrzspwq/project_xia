@@ -1,0 +1,5 @@
+rank_test_score,mean_test_score,std_test_score,mean_fit_time,param_modele__max_features,param_modele__n_estimators
+1,0.721,0.0121,1.279,sqrt,300
+2,0.719,0.0152,1.5993,sqrt,500
+3,0.7144,0.0127,1.2893,log2,500
+4,0.7123,0.0141,0.7115,log2,300

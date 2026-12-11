@@ -223,7 +223,9 @@ if __name__ == "__main__":
     tableau = pd.DataFrame(resultats).sort_values("f1_macro", ascending=False).round(3)
     print("\n" + "=" * 60)
     print(tableau.to_string(index=False))
-    tableau.to_csv("etape3_hp_comp.csv", index=False)
+    #jai modifier ca pour que on mette tuts les csv dans un dossier cest mieux
+    os.makedirs("resultats", exist_ok=True)
+    tableau.to_csv("resultats/etape3_hp_comp.csv", index=False)
     # matrices de confusion pour chqque modeles 
     matrice_confusion(RForestC_hp, "Forêt aléatoire (hp)", "foret")
     matrice_confusion(boosting_hp, "Gradient boosting (hp)", "boosting")

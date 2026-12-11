@@ -7,7 +7,7 @@ from sklearn.model_selection import GridSearchCV
 from Datatset_import import X_train, y_train
 from comparaison_modeles import cv, mlp ,RForestC,DTreeC,reg_log, boosting, svm, knn
 import pandas as pd
-
+import os
 
 """
 def sauv_resultats(recherche, nom):
@@ -16,7 +16,9 @@ def sauv_resultats(recherche, nom):
     params = [c for c in res.columns if c.startswith("param_")]
     colonnes = ["rank_test_score", "mean_test_score", "std_test_score", "mean_fit_time"] + params
     res = res[colonnes].sort_values("rank_test_score").round(4)
-    res.to_csv(f"hp_{nom}.csv", index=False)
+    #jai changer ca pour qui sio on relance ca va mettre directement dans le dossier resultata qui va regrouper tous les resultat
+    os.makedirs("resultats", exist_ok=True)
+    res.to_csv(f"resultats/hp_{nom}.csv", index=False)
 """
 
 
