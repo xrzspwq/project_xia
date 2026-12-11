@@ -19,7 +19,7 @@ ET jai mis une var de cross valiation directement cest cv  voius la reutiliser d
 DOCN SI VOUS VOULER AJOUTER UN MODLES JUSTE VOUS FAITE VOTRE IMPORT VOUS AJOUTER UN PIPLINE ET VOUS UTILISEER LA FONCTION EVALUER DIRECT  
 """
 from sklearn.pipeline import Pipeline
-from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_predict
 from sklearn.linear_model import LogisticRegression , LinearRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
@@ -30,9 +30,10 @@ from sklearn.svm import SVC
 from sklearn.calibration import CalibratedClassifierCV
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
-from sklearn.metrics import make_scorer, recall_score
+from sklearn.metrics import make_scorer, recall_score, confusion_matrix, ConfusionMatrixDisplay
 import pandas as pd
 from sklearn.base import clone
+import matplotlib.pyplot as plt
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -48,12 +49,13 @@ scorers = {
 
 #liste qui va stocker les resultat a chaque appel a evaluer 
 resultats = []
-
+# ordre des classe on la besoin pour les matrice de confusion donc on lenleve de reglincalssifieur 
+Ordre = ["Dropout", "Enrolled", "Graduate"]
 #ca cest pour la regression lineaire 
 #alr laregression lineaire ne predit pas une classe mais plutot un nbr donc 
 #on traduit la cible en nombre soit 0 1 2  puis fait un arondit la prediction pour retrouver une classe
 class RegLinClassifieur(ClassifierMixin, BaseEstimator):
-    ordre = ["Dropout", "Enrolled", "Graduate"]  
+    ordre = Ordre 
     #dropout =0 enrolled =1 graduate =2 
     def fit(self, X, y):
         self.classes_ = np.array(self.ordre)
@@ -167,6 +169,28 @@ def evaluer(pipeline, nom=None):
     })
     return score
 
+# matrice de confusion par validation croisee chaque etudiant du train est predit
+#on utilise le cross_val_predict pour que on puisse entrainer les modles sur le 4 pli et on fait la prediction sur le 5emme pli
+# vu que si on test sur tout le d_train bah le modle a deja vu les donnee 
+def matrice_confusion(pipeline, nom, fichier):
+    y_pred = cross_val_predict(pipeline, X_train, y_train, cv=cv, n_jobs=-1)
+
+    # en nombre d'etudiants la ligne cest la vrai classe la collone est la classe predite
+    mat = confusion_matrix(y_train, y_pred, labels=Ordre)
+    print("\n" + "=" * 60)
+    print("Matrice de confusion :", nom)
+    print(pd.DataFrame(mat,
+                       index=["vrai " + c for c in Ordre],
+                       columns=["predit " + c for c in Ordre]))
+
+    # en proportion de chaque vraie classe la diagonale est le rappelle
+    ConfusionMatrixDisplay.from_predictions(y_train, y_pred, labels=Ordre,
+                                            normalize="true", values_format=".2f", cmap="Blues")
+    plt.title(f"Matrice de confusion : {nom}")
+    plt.tight_layout()
+    plt.savefig(f"confusion_{fichier}.png", dpi=150)
+    plt.close()
+    return y_pred
 
 
 """UTILISER DIRRECTEMENT LA FONCTION AVEC VOS MODELEDS a MOIN QUE VOUS VOULER AJOUTER DAUTRE PRINT MAIS BON"""
@@ -196,3 +220,12 @@ if __name__ == "__main__":
     print("\n" + "=" * 60)
     print(tableau.to_string(index=False))
     tableau.to_csv("etape3_hp_comp.csv", index=False)
+    # matrices de confusion pour chqque modeles 
+    matrice_confusion(RForestC_hp, "Forêt aléatoire (hp)", "foret")
+    matrice_confusion(boosting_hp, "Gradient boosting (hp)", "boosting")
+    matrice_confusion(svm_hp, "SVM RBF (hp)", "svm")
+    matrice_confusion(reg_log_hp, "Régression logistique (hp)", "reg_log")
+    matrice_confusion(mlp_hp, "Réseau de neurones (hp)", "mlp")
+    matrice_confusion(DTreeC_hp, "Arbre de décision (hp)", "arbre")
+    matrice_confusion(knn_hp, "KNN (hp)", "knn")
+    matrice_confusion(reg_lin, "Régression linéaire", "reg_lin")
