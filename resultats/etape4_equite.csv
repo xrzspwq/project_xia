@@ -1,0 +1,65 @@
+modele,variable,groupe,effectif,nb_dropout,rappel_dropout,dropout_manques,f1_macro
+Forêt (hp),Gender,femme,1999,503,0.726,0.145,0.723
+Forêt (hp),Gender,homme,1097,491,0.788,0.086,0.704
+Forêt (hp),Scholarship holder,non boursier,2314,899,0.784,0.091,0.719
+Forêt (hp),Scholarship holder,boursier,782,95,0.495,0.347,0.648
+Forêt (hp),International,non international,3024,974,0.753,0.118,0.72
+Forêt (hp),International,international,72,20,0.95,0.0,0.772
+Forêt (hp),Displaced,habite pres,1398,526,0.842,0.072,0.734
+Forêt (hp),Displaced,habite loin,1698,468,0.66,0.165,0.703
+Logistique (hp),Gender,femme,1999,503,0.708,0.103,0.713
+Logistique (hp),Gender,homme,1097,491,0.762,0.045,0.68
+Logistique (hp),Scholarship holder,non boursier,2314,899,0.762,0.053,0.706
+Logistique (hp),Scholarship holder,boursier,782,95,0.474,0.274,0.62
+Logistique (hp),International,non international,3024,974,0.734,0.076,0.706
+Logistique (hp),International,international,72,20,0.75,0.0,0.709
+Logistique (hp),Displaced,habite pres,1398,526,0.804,0.042,0.729
+Logistique (hp),Displaced,habite loin,1698,468,0.656,0.111,0.681
+Boosting (hp),Gender,femme,1999,503,0.716,0.127,0.736
+Boosting (hp),Gender,homme,1097,491,0.764,0.063,0.68
+Boosting (hp),Scholarship holder,non boursier,2314,899,0.764,0.071,0.719
+Boosting (hp),Scholarship holder,boursier,782,95,0.505,0.326,0.641
+Boosting (hp),International,non international,3024,974,0.738,0.098,0.719
+Boosting (hp),International,international,72,20,0.8,0.0,0.733
+Boosting (hp),Displaced,habite pres,1398,526,0.814,0.055,0.723
+Boosting (hp),Displaced,habite loin,1698,468,0.656,0.141,0.708
+SVM (hp),Gender,femme,1999,503,0.742,0.141,0.717
+SVM (hp),Gender,homme,1097,491,0.811,0.069,0.704
+SVM (hp),Scholarship holder,non boursier,2314,899,0.804,0.079,0.719
+SVM (hp),Scholarship holder,boursier,782,95,0.505,0.358,0.63
+SVM (hp),International,non international,3024,974,0.773,0.108,0.716
+SVM (hp),International,international,72,20,0.9,0.0,0.755
+SVM (hp),Displaced,habite pres,1398,526,0.837,0.065,0.735
+SVM (hp),Displaced,habite loin,1698,468,0.707,0.152,0.697
+MLP (hp),Gender,femme,1999,503,0.744,0.155,0.701
+MLP (hp),Gender,homme,1097,491,0.823,0.086,0.69
+MLP (hp),Scholarship holder,non boursier,2314,899,0.81,0.096,0.703
+MLP (hp),Scholarship holder,boursier,782,95,0.526,0.358,0.611
+MLP (hp),International,non international,3024,974,0.781,0.123,0.701
+MLP (hp),International,international,72,20,0.85,0.0,0.713
+MLP (hp),Displaced,habite pres,1398,526,0.856,0.074,0.72
+MLP (hp),Displaced,habite loin,1698,468,0.701,0.173,0.679
+Arbre (hp),Gender,femme,1999,503,0.684,0.195,0.673
+Arbre (hp),Gender,homme,1097,491,0.752,0.134,0.657
+Arbre (hp),Scholarship holder,non boursier,2314,899,0.739,0.143,0.672
+Arbre (hp),Scholarship holder,boursier,782,95,0.516,0.368,0.602
+Arbre (hp),International,non international,3024,974,0.715,0.167,0.671
+Arbre (hp),International,international,72,20,0.85,0.05,0.705
+Arbre (hp),Displaced,habite pres,1398,526,0.797,0.122,0.674
+Arbre (hp),Displaced,habite loin,1698,468,0.628,0.214,0.661
+KNN (hp),Gender,femme,1999,503,0.596,0.294,0.615
+KNN (hp),Gender,homme,1097,491,0.672,0.204,0.6
+KNN (hp),Scholarship holder,non boursier,2314,899,0.657,0.224,0.611
+KNN (hp),Scholarship holder,boursier,782,95,0.411,0.495,0.549
+KNN (hp),International,non international,3024,974,0.633,0.248,0.617
+KNN (hp),International,international,72,20,0.65,0.3,0.62
+KNN (hp),Displaced,habite pres,1398,526,0.719,0.165,0.631
+KNN (hp),Displaced,habite loin,1698,468,0.538,0.344,0.596
+Régression linéaire,Gender,femme,1999,503,0.563,0.083,0.676
+Régression linéaire,Gender,homme,1097,491,0.656,0.033,0.653
+Régression linéaire,Scholarship holder,non boursier,2314,899,0.64,0.039,0.674
+Régression linéaire,Scholarship holder,boursier,782,95,0.316,0.242,0.581
+Régression linéaire,International,non international,3024,974,0.608,0.06,0.676
+Régression linéaire,International,international,72,20,0.65,0.0,0.646
+Régression linéaire,Displaced,habite pres,1398,526,0.705,0.03,0.706
+Régression linéaire,Displaced,habite loin,1698,468,0.5,0.09,0.64
