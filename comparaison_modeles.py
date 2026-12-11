@@ -27,7 +27,7 @@ from Datatset_import import X_train, y_train, encodeur, encodeur_normalise
 from sklearn.neural_network import MLPClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
-from sklearn.calibration import CalibratedClassifierCV
+from sklearn.calibration import CalibratedClassifierCV ,CalibrationDisplay
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.metrics import make_scorer, recall_score, confusion_matrix, ConfusionMatrixDisplay
@@ -172,7 +172,7 @@ def evaluer(pipeline, nom=None):
 
 #dossier pour mettre toute les image 
 os.makedirs("figures", exist_ok=True)
-
+os.makedirs("resultats", exist_ok=True)
 # matrice de confusion par validation croisee chaque etudiant du train est predit
 #on utilise le cross_val_predict pour que on puisse entrainer les modles sur le 4 pli et on fait la prediction sur le 5emme pli
 # vu que si on test sur tout le d_train bah le modle a deja vu les donnee 
@@ -197,6 +197,29 @@ def matrice_confusion(pipeline, nom, fichier):
     return y_pred
 
 
+#liste qui stocke le score de Brier de chaque modele
+resultats_calib = []
+
+#alr on va voirsi les proba annance par le modlesn sont vraiment les meme
+#meme principe que pour la matrice de confusion chaque etudiant est predit par un modele qui ne l'a jamais vu
+def calibration(pipeline, nom, ax):
+    # probabilites pour chaque classe 
+    proba = cross_val_predict(pipeline, X_train, y_train, cv=cv, method="predict_proba", n_jobs=-1)
+
+    #on transforme la vrai classe en 3 collone de 0 et 1 comme ca ca sera plus facile de comparer les proba case par case et c
+    # cest dans le meme ordre Dropout ,enrolled , graduate
+    y_vrai = pd.get_dummies(y_train)[Ordre].to_numpy(dtype=int)
+
+    # score de Brier ecart moyen au carre entre proba et realite  donc si cest 0 cest pas decart donc cest le meme resultat
+    brier = np.mean(np.sum((proba - y_vrai) ** 2, axis=1))       # sur les 3 classes (entre 0 et 2)
+    brier_dropout = np.mean((proba[:, 0] - y_vrai[:, 0]) ** 2)   # seulement la classe Dropout
+    print(f"{nom} : Brier = {brier:.3f} | Brier Dropout = {brier_dropout:.3f}")
+    resultats_calib.append({"modele": nom, "brier": brier, "brier_dropout": brier_dropout})
+
+    # courbe de calibration de la classe Dropout on lajoute sur le graphique 
+    CalibrationDisplay.from_predictions(y_vrai[:, 0], proba[:, 0], n_bins=10, name=nom, ax=ax)
+
+
 """UTILISER DIRRECTEMENT LA FONCTION AVEC VOS MODELEDS a MOIN QUE VOUS VOULER AJOUTER DAUTRE PRINT MAIS BON"""
 if __name__ == "__main__":
     #evaluations des modles 
@@ -211,6 +234,7 @@ if __name__ == "__main__":
     evaluer(boosting)
     evaluer(reg_lin)
     """
+    """
     evaluer(reg_log_hp,  "regression logistique (hp)")
     evaluer(mlp_hp,      "Reseau de neurone (hp)")
     evaluer(knn_hp,      "Les k plus proche voisin (hp)")
@@ -224,7 +248,6 @@ if __name__ == "__main__":
     print("\n" + "=" * 60)
     print(tableau.to_string(index=False))
     #jai modifier ca pour que on mette tuts les csv dans un dossier cest mieux
-    os.makedirs("resultats", exist_ok=True)
     tableau.to_csv("resultats/etape3_hp_comp.csv", index=False)
     # matrices de confusion pour chqque modeles 
     matrice_confusion(RForestC_hp, "Forêt aléatoire (hp)", "foret")
@@ -235,3 +258,24 @@ if __name__ == "__main__":
     matrice_confusion(DTreeC_hp, "Arbre de décision (hp)", "arbre")
     matrice_confusion(knn_hp, "KNN (hp)", "knn")
     matrice_confusion(reg_lin, "Régression linéaire", "reg_lin")
+    """
+
+    #calibration de tous les modeles qui donnent des probabilite
+    fig, ax = plt.subplots(figsize=(8, 7))
+    calibration(RForestC_hp, "Forêt (hp)", ax)
+    calibration(boosting_hp, "Boosting (hp)", ax)
+    calibration(svm_hp, "SVM (hp)", ax)
+    calibration(reg_log_hp, "Logistique (hp)", ax)
+    calibration(mlp_hp, "MLP (hp)", ax)
+    calibration(DTreeC_hp, "Arbre (hp)", ax)
+    calibration(knn_hp, "KNN (hp)", ax)
+    ax.set_title("Courbes de calibration (classe Dropout)")
+    plt.tight_layout()
+    plt.savefig("figures/calibration_dropout.png", dpi=150)
+    plt.close()
+
+    #tableau des scores de berier du mieux calibre au pire
+    tab_calib = pd.DataFrame(resultats_calib).sort_values("brier").round(3)
+    print("\n" + "=" * 60)
+    print(tab_calib.to_string(index=False))
+    tab_calib.to_csv("resultats/etape3_calibration.csv", index=False)
