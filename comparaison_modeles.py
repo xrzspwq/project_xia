@@ -32,6 +32,7 @@ import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.metrics import make_scorer, recall_score
 import pandas as pd
+from sklearn.base import clone
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -116,15 +117,32 @@ boosting = Pipeline([
 reg_lin = Pipeline([("pretraitement", encodeur_normalise),
                      ("modele", RegLinClassifieur())])
 
+#on mets les meilleur hyperparametre trouve par recherche_hp
+reg_log_hp  = clone(reg_log).set_params(modele__C=0.1)
+mlp_hp      = clone(mlp).set_params(modele__activation="tanh", modele__alpha=1.0,
+                                       modele__hidden_layer_sizes=(100,),
+                                       modele__learning_rate_init=0.001, modele__max_iter=3000)
+knn_hp      = clone(knn).set_params(modele__n_neighbors=5, modele__weights="distance", modele__p=2)
+svm_hp      = clone(svm).set_params(modele__estimator__C=30, modele__estimator__gamma=0.001)
+DTreeC_hp   = clone(DTreeC).set_params(modele__criterion="entropy", modele__max_depth=7,
+                                          modele__min_samples_leaf=25, modele__class_weight=None)
+RForestC_hp = clone(RForestC).set_params(modele__n_estimators=300, modele__max_features="sqrt")
+boosting_hp = clone(boosting).set_params(modele__learning_rate=0.05, modele__max_depth=6,
+                                            modele__max_iter=100)
+
+
 #evaluation par validation croisee ON FAIT CA juste sur le train 
 """Évalue un modele par validation croise  et affiche les score"""
-def evaluer(pipeline):
+def evaluer(pipeline, nom=None):
     global model_trad
     # on modifie la liste des veriffication a chaque pli par un dictionnaire scorrers pour pouvoir aussi 
     # verrifier le rappel de chaque classe 
+    #cest meiux que lancienne version dimpression du nom vu que certin model si on les ajoute on le meme type donc avec la methode davant il auront le meme nom 
+    if nom is None :
+        nom =  model_trad[type(pipeline.steps[1][1]).__name__]
     score = cross_validate(pipeline, X_train, y_train, cv=cv, scoring=scorers)
     print("\n" + "=" * 60)
-    print(model_trad[type(pipeline.steps[1][1]).__name__])
+    print(nom)
     print("F1 macro par pli :", score["test_f1_macro"].round(3))
     print(f"F1 macro moyen : {score['test_f1_macro'].mean():.3f} (± {score['test_f1_macro'].std():.3f})")
     print(f"Exactitude moyenne : {score['test_accuracy'].mean():.3f}")
@@ -137,7 +155,7 @@ def evaluer(pipeline):
     print(f"Temps inference    : {score['score_time'].mean():.3f} s")
     # on range les moyennes dans la liste pour le recap
     resultats.append({
-        "modele": model_trad[type(pipeline.steps[1][1]).__name__],
+        "modele": nom,
         "f1_macro": score["test_f1_macro"].mean(),
         "f1_ecart_type": score["test_f1_macro"].std(),
         "exactitude": score["test_accuracy"].mean(),
@@ -152,19 +170,29 @@ def evaluer(pipeline):
 
 
 """UTILISER DIRRECTEMENT LA FONCTION AVEC VOS MODELEDS a MOIN QUE VOUS VOULER AJOUTER DAUTRE PRINT MAIS BON"""
-#evaluations des modles 
-evaluer( reg_log)
-evaluer(mlp)
-evaluer(knn)
-evaluer(svm)
-evaluer(DTreeC)
-evaluer(RForestC)
-evaluer(boosting)
-evaluer(reg_lin)
-
-
-#tab recap trie du meilleur f1 au moins bien
-tableau = pd.DataFrame(resultats).sort_values("f1_macro", ascending=False).round(3)
-print("\n" + "=" * 60)
-print(tableau.to_string(index=False))
-tableau.to_csv("etape3_comparaison.csv", index=False)
+if __name__ == "__main__":
+    #evaluations des modles 
+    #alr on a desactiver levaluation classic une fois que on a choisis les hyperparametre pour evter de les relancer
+    """
+    evaluer( reg_log)
+    evaluer(mlp)
+    evaluer(knn)
+    evaluer(svm)
+    evaluer(DTreeC)
+    evaluer(RForestC)
+    evaluer(boosting)
+    evaluer(reg_lin)
+    """
+    evaluer(reg_log_hp,  "regression logistique (hp)")
+    evaluer(mlp_hp,      "Reseau de neurone (hp)")
+    evaluer(knn_hp,      "Les k plus proche voisin (hp)")
+    evaluer(svm_hp,      "SVM a noyeau RBF (hp)")
+    evaluer(DTreeC_hp,   "Arbre de decision (hp)")
+    evaluer(RForestC_hp, "Forêt aleatoire (hp)")
+    evaluer(boosting_hp, "Gradient boosting (hp)")
+    evaluer(reg_lin, "Régression linéaire")
+    #tab recap trie du meilleur f1 au moins bien
+    tableau = pd.DataFrame(resultats).sort_values("f1_macro", ascending=False).round(3)
+    print("\n" + "=" * 60)
+    print(tableau.to_string(index=False))
+    tableau.to_csv("etape3_hp_comp.csv", index=False)
