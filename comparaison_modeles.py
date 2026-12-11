@@ -34,6 +34,7 @@ from sklearn.metrics import make_scorer, recall_score, confusion_matrix, Confusi
 import pandas as pd
 from sklearn.base import clone
 import matplotlib.pyplot as plt
+import os
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -169,6 +170,9 @@ def evaluer(pipeline, nom=None):
     })
     return score
 
+#dossier pour mettre toute les image 
+os.makedirs("figures", exist_ok=True)
+
 # matrice de confusion par validation croisee chaque etudiant du train est predit
 #on utilise le cross_val_predict pour que on puisse entrainer les modles sur le 4 pli et on fait la prediction sur le 5emme pli
 # vu que si on test sur tout le d_train bah le modle a deja vu les donnee 
@@ -188,7 +192,7 @@ def matrice_confusion(pipeline, nom, fichier):
                                             normalize="true", values_format=".2f", cmap="Blues")
     plt.title(f"Matrice de confusion : {nom}")
     plt.tight_layout()
-    plt.savefig(f"confusion_{fichier}.png", dpi=150)
+    plt.savefig(f"figures/confusion_{fichier}.png", dpi=150)
     plt.close()
     return y_pred
 

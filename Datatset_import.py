@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.utils.class_weight import compute_class_weight
-
+import os
 # fetch dataset 
 predict_students_dropout_and_academic_success = fetch_ucirepo(id=697) 
   
@@ -143,7 +143,8 @@ sns.heatmap(
 )
 plt.title("matrice de correlation des variables numeriques")
 plt.tight_layout()                               
-plt.savefig("bas_mat_corr_fr.png", dpi=150)                                        
+os.makedirs("figures", exist_ok=True)
+plt.savefig("figures/bas_mat_corr_fr.png", dpi=150)                                     
 
 """
 ######################################################
