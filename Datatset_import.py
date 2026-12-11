@@ -93,8 +93,8 @@ for col, (sens, _, _, _, nom) in datamean.items():
                    "plage": plage, "signification": sens})
 #on save le tableau en csvet on laffiche 
 tab = pd.DataFrame(lignes)
-os.makedirs("resultats", exist_ok=True)
-tab.to_csv("resultats/etape1_dic.csv", index=False)
+os.makedirs("steps_output", exist_ok=True)
+tab.to_csv("steps_output/etape1_dic.csv", index=False)
 
 # Test sur la moyenne a 0 genre a ce que cest vraiment 0 ou juste il ya ops de note 
 g = df["Curricular units 1st sem (grade)"]

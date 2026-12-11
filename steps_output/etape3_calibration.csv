@@ -1,0 +1,8 @@
+modele,brier,brier_dropout
+MLP (hp),0.314,0.091
+Boosting (hp),0.333,0.093
+Forêt (hp),0.34,0.099
+SVM (hp),0.341,0.102
+Logistique (hp),0.35,0.095
+Arbre (hp),0.363,0.108
+KNN (hp),0.432,0.132

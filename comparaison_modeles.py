@@ -172,7 +172,7 @@ def evaluer(pipeline, nom=None):
 
 #dossier pour mettre toute les image 
 os.makedirs("figures", exist_ok=True)
-os.makedirs("resultats", exist_ok=True)
+os.makedirs("steps_output", exist_ok=True)
 # matrice de confusion par validation croisee chaque etudiant du train est predit
 #on utilise le cross_val_predict pour que on puisse entrainer les modles sur le 4 pli et on fait la prediction sur le 5emme pli
 # vu que si on test sur tout le d_train bah le modle a deja vu les donnee 
@@ -248,7 +248,7 @@ if __name__ == "__main__":
     print("\n" + "=" * 60)
     print(tableau.to_string(index=False))
     #jai modifier ca pour que on mette tuts les csv dans un dossier cest mieux
-    tableau.to_csv("resultats/etape3_hp_comp.csv", index=False)
+    tableau.to_csv("steps_output/etape3_hp_comp.csv", index=False)
     # matrices de confusion pour chqque modeles 
     matrice_confusion(RForestC_hp, "Forêt aléatoire (hp)", "foret")
     matrice_confusion(boosting_hp, "Gradient boosting (hp)", "boosting")
@@ -278,4 +278,4 @@ if __name__ == "__main__":
     tab_calib = pd.DataFrame(resultats_calib).sort_values("brier").round(3)
     print("\n" + "=" * 60)
     print(tab_calib.to_string(index=False))
-    tab_calib.to_csv("resultats/etape3_calibration.csv", index=False)
+    tab_calib.to_csv("steps_output/etape3_calibration.csv", index=False)

@@ -1,0 +1,8 @@
+modele,best_params,f1_macro
+Forêt aléatoire,"{'modele__max_features': 'sqrt', 'modele__n_estimators': 300}",0.721
+Gradient boosting,"{'modele__learning_rate': 0.05, 'modele__max_depth': 6, 'modele__max_iter': 100}",0.719
+SVM a noyeau RBF,"{'modele__estimator__C': 30, 'modele__estimator__gamma': 0.001}",0.717
+regression logistique,{'modele__C': 0.1},0.706
+Reseau de neurone,"{'modele__activation': 'tanh', 'modele__alpha': 1.0, 'modele__hidden_layer_sizes': (100,), 'modele__learning_rate_init': 0.001, 'modele__max_iter': 3000}",0.701
+Arbre de décision,"{'modele__class_weight': None, 'modele__criterion': 'entropy', 'modele__max_depth': 7, 'modele__min_samples_leaf': 25}",0.671
+Les k plus proche voisin,"{'modele__n_neighbors': 5, 'modele__p': 2, 'modele__weights': 'distance'}",0.616

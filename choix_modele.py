@@ -11,7 +11,7 @@ from sklearn.metrics import recall_score, f1_score
 from Datatset_import import X_train, y_train
 from comparaison_modeles import cv, RForestC_hp, reg_log_hp, boosting_hp, svm_hp, mlp_hp, DTreeC_hp, knn_hp, reg_lin
 
-os.makedirs("resultats", exist_ok=True)
+os.makedirs("steps_output", exist_ok=True)
 
 #les 3 candidats pour h
 candidats = {
@@ -58,7 +58,7 @@ for nom, pipeline in candidats.items():
 
 equite = pd.DataFrame(lignes).round(3)
 print(equite.to_string(index=False))
-equite.to_csv("resultats/etape4_equite.csv", index=False)
+equite.to_csv("steps_output/etape4_equite.csv", index=False)
 
 resume = equite.pivot_table(index=["variable", "groupe"], columns="modele",
                             values="rappel_dropout", sort=False)
