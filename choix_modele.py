@@ -1,8 +1,9 @@
 """
 ######################################################
 # STEP-4 : choix du modele final h
-#analyse d'equite est ce qyue on peux vraimmentavour tous les decrocheur ou pas 
-#toujours sur le train (cross_val_predict), le test n'est pas utilise
+analyse d'equite est ce qyue on peux vraimmentavour tous les decrocheur ou pas 
+tableau de decision tous les critere pour les 3 meilleurs model
+
 """
 import os
 import pandas as pd
@@ -13,7 +14,7 @@ from comparaison_modeles import cv, RForestC_hp, reg_log_hp, boosting_hp, svm_hp
 
 os.makedirs("steps_output", exist_ok=True)
 
-#les 3 candidats pour h
+#cest meiux de faire avec tous les models
 candidats = {
     "Forêt (hp)": RForestC_hp,
     "Logistique (hp)": reg_log_hp,
@@ -32,11 +33,15 @@ groupes = {
     "International": {0: "non international", 1: "international"},
     "Displaced": {0: "habite pres", 1: "habite loin"},
 }
+#cest la paertie des perssone qui decroche mais qui sont predit comme si ils avaient graduated
+manques_global = {}
 
 lignes = []
 for nom, pipeline in candidats.items():
     y_pred = pd.Series(cross_val_predict(pipeline, X_train, y_train, cv=cv, n_jobs=-1),
                        index=y_train.index)
+    vrais = y_train == "Dropout"
+    manques_global[nom] = round((vrais & (y_pred == "Graduate")).sum() / vrais.sum(), 3)
 
     for var, valeurs in groupes.items():
         for code, libelle in valeurs.items():
@@ -49,7 +54,7 @@ for nom, pipeline in candidats.items():
                 "groupe": libelle,
                 "effectif": int(masque.sum()),
                 "nb_dropout": int(vrais_dropout.sum()),
-                #parmi les vrais decrocheurs du groupe combien sont retrouves
+                #parmi les vrais decrocheurs du groupe combien ont arrive retrouves
                 "rappel_dropout": recall_score(vrai, pred, labels=["Dropout"], average="macro"),
                 #parmi les vrais decrocheurs du groupe combien en vraai passent pour des diplomes
                 "dropout_manques": (vrais_dropout & (pred == "Graduate")).sum() / vrais_dropout.sum(),
@@ -64,3 +69,41 @@ resume = equite.pivot_table(index=["variable", "groupe"], columns="modele",
                             values="rappel_dropout", sort=False)
 print("\n" + "=" * 60)
 print(resume.to_string())
+
+######################################################
+#tableau de decision tous les criteres pour les 3 candidats
+#on reli les resultats deja calcules a l'etape 3 au lieu de les recalculer
+perf = pd.read_csv("steps_output/etape3_hp_comp.csv").set_index("modele")
+calib = pd.read_csv("steps_output/etape3_calibration.csv").set_index("modele")
+
+# les noms ne sont pas ecrits pareil dans etape3_hp_comp.csv
+noms_perf = {"Forêt (hp)": "Forêt aleatoire (hp)",
+             "Logistique (hp)": "regression logistique (hp)",
+             "Boosting (hp)": "Gradient boosting (hp)"}
+#criteres qualitatif
+xai = {"Forêt (hp)": "TreeSHAP exact", "Logistique (hp)": "SHAP lineaire exact",
+       "Boosting (hp)": "TreeSHAP exact"}
+llm = {"Forêt (hp)": "difficile (300 arbres)", "Logistique (hp)": "facile (1 coefficient par variable)",
+       "Boosting (hp)": "difficile (100 arbres)"}
+
+decision = []
+for nom in ["Forêt (hp)", "Logistique (hp)", "Boosting (hp)"]:
+    p = perf.loc[noms_perf[nom]]
+    boursiers = equite[(equite["modele"] == nom) & (equite["groupe"] == "boursier")].iloc[0]
+    decision.append({
+        "modele": nom,
+        "f1_macro": p["f1_macro"],
+        "stabilite_ecart_type": p["f1_ecart_type"],
+        "rappel_dropout": p["rappel_dropout"],
+        "dropout_manques": manques_global[nom],
+        "brier_dropout": calib.loc[nom, "brier_dropout"],
+        "boursiers_manques": boursiers["dropout_manques"],
+        "temps_entrainement_s": p["temps_entrainement_s"],
+        "compatibilite_xai": xai[nom],
+        "description_llm": llm[nom],
+    })
+
+tab_decision = pd.DataFrame(decision).round(3)
+print("\n" + "=" * 60)
+print(tab_decision.to_string(index=False))
+tab_decision.to_csv("steps_output/etape4_decision.csv", index=False)

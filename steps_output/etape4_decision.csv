@@ -1,0 +1,4 @@
+modele,f1_macro,stabilite_ecart_type,rappel_dropout,dropout_manques,brier_dropout,boursiers_manques,temps_entrainement_s,compatibilite_xai,description_llm
+Forêt (hp),0.721,0.012,0.757,0.116,0.099,0.347,0.758,TreeSHAP exact,difficile (300 arbres)
+Logistique (hp),0.706,0.01,0.734,0.074,0.095,0.274,1.108,SHAP lineaire exact,facile (1 coefficient par variable)
+Boosting (hp),0.719,0.021,0.739,0.096,0.093,0.326,0.674,TreeSHAP exact,difficile (100 arbres)
