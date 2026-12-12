@@ -1,0 +1,145 @@
+id,classe_expliquee,rang,variable,valeur,contribution
+2296,Dropout,1,Unités d'enseignement du 2e semestre (approuvées),1,1.449
+2296,Dropout,2,Unités d'enseignement du 1er semestre (validées),0,1.041
+2296,Dropout,3,Unités d'enseignement du 2e semestre (inscriptions),5,-0.346
+2296,Dropout,4,Taux de chômage,16.2,0.328
+2296,Dropout,5,Filière,Gestion,-0.159
+2296,Dropout,6,Frais de scolarité à jour,oui,-0.158
+2296,Dropout,7,Unités d'enseignement 1er semestre (inscrites),5,-0.138
+2296,Dropout,8,autres variables,,-0.14
+3155,Enrolled,1,Unités d'enseignement du 1er semestre (validées),2,0.29
+3155,Enrolled,2,Taux de chômage,7.6,0.233
+3155,Enrolled,3,Filière,Gestion,0.203
+3155,Enrolled,4,Unités d'enseignement du 2e semestre (approuvées),3,0.094
+3155,Enrolled,5,Unités d'enseignement du 2e semestre (évaluations),9,0.088
+3155,Enrolled,6,Boursier,non,0.067
+3155,Enrolled,7,Profession de la mère,Travailleuses non qualifiées,0.064
+3155,Enrolled,8,autres variables,,0.117
+890,Graduate,1,Unités d'enseignement du 2e semestre (approuvées),6,0.782
+890,Graduate,2,Unités d'enseignement du 1er semestre (validées),6,0.429
+890,Graduate,3,Filière,Journalisme et communication,-0.181
+890,Graduate,4,Unités d'enseignement du 2e semestre (évaluations),6,0.165
+890,Graduate,5,Unités d'enseignement du 2e semestre (notes),14.67,0.159
+890,Graduate,6,Note d'admission,151.3,0.118
+890,Graduate,7,Boursier,non,-0.112
+890,Graduate,8,autres variables,,0.595
+3423,Graduate,1,Filière,Gestion (soirée),-0.411
+3423,Graduate,2,Unités d'enseignement du 2e semestre (inscriptions),5,0.366
+3423,Graduate,3,Unités d'enseignement du 2e semestre (approuvées),5,0.29
+3423,Graduate,4,Unités d'enseignement du 2e semestre (évaluations),5,0.246
+3423,Graduate,5,Unités d'enseignement 1er semestre (inscrites),5,0.199
+3423,Graduate,6,Unités d'enseignement du 2e semestre (notes),15.4,0.185
+3423,Graduate,7,Note d'admission,160.0,0.16
+3423,Graduate,8,autres variables,,0.249
+3245,Graduate,1,Frais de scolarité à jour,non,-0.816
+3245,Graduate,2,Unités d'enseignement du 2e semestre (approuvées),6,0.782
+3245,Graduate,3,Unités d'enseignement du 1er semestre (validées),6,0.429
+3245,Graduate,4,Mode d'inscription,Changement de filière,-0.194
+3245,Graduate,5,Filière,Journalisme et communication,-0.181
+3245,Graduate,6,Unités d'enseignement du 2e semestre (évaluations),6,0.165
+3245,Graduate,7,Boursier,non,-0.112
+3245,Graduate,8,autres variables,,0.476
+2292,Dropout,1,Unités d'enseignement du 2e semestre (approuvées),3,0.599
+2292,Dropout,2,Unités d'enseignement du 1er semestre (validées),3,0.376
+2292,Dropout,3,Diplôme du père,Inconnu,0.371
+2292,Dropout,4,Diplôme de la mère,Inconnu,0.354
+2292,Dropout,5,Unités d'enseignement du 2e semestre (inscriptions),5,-0.346
+2292,Dropout,6,Profession du père,Autre situation,0.323
+2292,Dropout,7,Profession de la mère,Autre situation,0.296
+2292,Dropout,8,autres variables,,-0.917
+3103,Dropout,1,Unités d'enseignement du 2e semestre (approuvées),0,1.874
+3103,Dropout,2,Unités d'enseignement du 2e semestre (inscriptions),0,-1.784
+3103,Dropout,3,Frais de scolarité à jour,non,1.169
+3103,Dropout,4,Unités d'enseignement du 1er semestre (validées),0,1.041
+3103,Dropout,5,Unités d'enseignement 1er semestre (inscrites),0,-0.691
+3103,Dropout,6,Unités d'enseignement du 2e semestre (notes),0.0,0.569
+3103,Dropout,7,Filière,Animation et design multimédia,-0.438
+3103,Dropout,8,autres variables,,-0.004
+2289,Dropout,1,Unités d'enseignement du 2e semestre (approuvées),0,1.874
+2289,Dropout,2,Unités d'enseignement du 1er semestre (validées),0,1.041
+2289,Dropout,3,Unités d'enseignement du 2e semestre (notes),0.0,0.569
+2289,Dropout,4,Unités d'enseignement du 2e semestre (inscriptions),5,-0.346
+2289,Dropout,5,Filière,Gestion (soirée),0.263
+2289,Dropout,6,Taux de chômage,13.9,0.165
+2289,Dropout,7,Mode d'inscription,Plus de 23 ans,0.16
+2289,Dropout,8,autres variables,,-0.396
+1859,Dropout,1,Unités d'enseignement du 2e semestre (approuvées),2,1.024
+1859,Dropout,2,Unités d'enseignement du 1er semestre (validées),2,0.598
+1859,Dropout,3,Unités d'enseignement 1er semestre (inscrites),2,-0.469
+1859,Dropout,4,Unités d'enseignement du 2e semestre (inscriptions),5,-0.346
+1859,Dropout,5,Filière,Gestion (soirée),0.263
+1859,Dropout,6,Profession du père,Spécialistes des activités intellectuelles et scientifiques,-0.245
+1859,Dropout,7,Mode d'inscription,Transfert,0.162
+1859,Dropout,8,autres variables,,-0.05
+1153,Enrolled,1,Taux de chômage,16.2,-0.27
+1153,Enrolled,2,Unités d'enseignement du 2e semestre (évaluations),7,-0.09
+1153,Enrolled,3,Filière,Soins infirmiers,0.08
+1153,Enrolled,4,Unités d'enseignement du 2e semestre (notes),13.76,0.073
+1153,Enrolled,5,Unités d'enseignement du 1er semestre (évaluations),10,0.069
+1153,Enrolled,6,Boursier,non,0.067
+1153,Enrolled,7,Diplôme de la mère,Enseignement de base 2e cycle (6e/7e/8e année) ou équiv.,-0.065
+1153,Enrolled,8,autres variables,,0.232
+591,Enrolled,1,Taux de chômage,16.2,-0.27
+591,Enrolled,2,Unités d'enseignement du 2e semestre (évaluations),11,0.266
+591,Enrolled,3,Unités d'enseignement du 1er semestre (évaluations),12,0.146
+591,Enrolled,4,Diplôme de la mère,Enseignement supérieur - degree,0.138
+591,Enrolled,5,Filière,Soins infirmiers,0.08
+591,Enrolled,6,Unités d'enseignement du 1er semestre (validées),4,0.075
+591,Enrolled,7,Boursier,non,0.067
+591,Enrolled,8,autres variables,,0.358
+2373,Enrolled,1,Profession de la mère,Techniciennes et professions de niveau intermédiaire,0.2
+2373,Enrolled,2,Unités d'enseignement du 2e semestre (évaluations),10,0.177
+2373,Enrolled,3,Diplôme de la mère,Enseignement supérieur - degree,0.138
+2373,Enrolled,4,Profession du père,"Personnel des services directs aux particuliers, de la sécurité et vendeurs",0.138
+2373,Enrolled,5,Filière,Publicité et gestion marketing,-0.109
+2373,Enrolled,6,Unités d'enseignement du 2e semestre (approuvées),6,-0.106
+2373,Enrolled,7,Diplôme antérieur (niveau),117.0,0.082
+2373,Enrolled,8,autres variables,,0.222
+4311,Enrolled,1,Filière,Ingénierie informatique,0.524
+4311,Enrolled,2,Unités d'enseignement du 1er semestre (validées),0,0.506
+4311,Enrolled,3,Ordre d'inscription,6,-0.34
+4311,Enrolled,4,Unités d'enseignement du 2e semestre (sans évaluations),3,-0.254
+4311,Enrolled,5,Taux de chômage,7.6,0.233
+4311,Enrolled,6,Unités d'enseignement du 2e semestre (approuvées),1,0.228
+4311,Enrolled,7,Profession de la mère,Techniciennes et professions de niveau intermédiaire,0.2
+4311,Enrolled,8,autres variables,,0.864
+2927,Enrolled,1,Taux de chômage,7.6,0.233
+2927,Enrolled,2,Filière,Gestion,0.203
+2927,Enrolled,3,Diplôme antérieur (niveau),158.0,-0.131
+2927,Enrolled,4,Unités d'enseignement du 2e semestre (évaluations),7,-0.09
+2927,Enrolled,5,Profession du père,"Travailleurs qualifiés de l'industrie, de la construction et artisans",0.089
+2927,Enrolled,6,Unités d'enseignement du 1er semestre (validées),4,0.075
+2927,Enrolled,7,Boursier,non,0.067
+2927,Enrolled,8,autres variables,,0.165
+3442,Graduate,1,Unités d'enseignement du 1er semestre (validées),6,0.429
+3442,Graduate,2,Unités d'enseignement du 2e semestre (approuvées),5,0.29
+3442,Graduate,3,Boursier,non,-0.112
+3442,Graduate,4,Frais de scolarité à jour,oui,0.11
+3442,Graduate,5,Profession du père,"Travailleurs qualifiés de l'industrie, de la construction et artisans",-0.095
+3442,Graduate,6,Unités d'enseignement du 2e semestre (notes),12.4,0.079
+3442,Graduate,7,Diplôme antérieur (niveau),106.0,-0.071
+3442,Graduate,8,autres variables,,0.104
+2111,Graduate,1,Unités d'enseignement du 2e semestre (approuvées),6,0.782
+2111,Graduate,2,Unités d'enseignement du 1er semestre (validées),6,0.429
+2111,Graduate,3,Boursier,oui,0.333
+2111,Graduate,4,Filière,Agronomie,0.207
+2111,Graduate,5,Unités d'enseignement du 2e semestre (notes),14.33,0.147
+2111,Graduate,6,Frais de scolarité à jour,oui,0.11
+2111,Graduate,7,Profession du père,Spécialistes des activités intellectuelles et scientifiques,0.096
+2111,Graduate,8,autres variables,,0.362
+3764,Graduate,1,Filière,Service social,0.642
+3764,Graduate,2,Unités d'enseignement du 1er semestre (validées),6,0.429
+3764,Graduate,3,Boursier,oui,0.333
+3764,Graduate,4,Unités d'enseignement du 2e semestre (approuvées),5,0.29
+3764,Graduate,5,Unités d'enseignement du 1er semestre (évaluations),13,-0.224
+3764,Graduate,6,Frais de scolarité à jour,oui,0.11
+3764,Graduate,7,Profession de la mère,Techniciennes et professions de niveau intermédiaire,-0.106
+3764,Graduate,8,autres variables,,0.197
+470,Graduate,1,Unités d'enseignement du 2e semestre (approuvées),7,1.273
+470,Graduate,2,Unités d'enseignement du 1er semestre (validées),7,0.758
+470,Graduate,3,Unités d'enseignement du 2e semestre (inscriptions),8,-0.548
+470,Graduate,4,Boursier,oui,0.333
+470,Graduate,5,Unités d'enseignement 1er semestre (inscrites),8,-0.281
+470,Graduate,6,Unités d'enseignement du 2e semestre (notes),13.49,0.117
+470,Graduate,7,Frais de scolarité à jour,oui,0.11
+470,Graduate,8,autres variables,,0.037
