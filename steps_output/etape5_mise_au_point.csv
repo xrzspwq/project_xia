@@ -1,0 +1,4 @@
+id,vraie,predite,p_Dropout,p_Enrolled,p_Graduate,p_max,erreur,incertaine
+2296,Dropout,Dropout,0.57,0.427,0.003,0.57,False,True
+3155,Enrolled,Enrolled,0.139,0.807,0.054,0.807,False,False
+890,Graduate,Graduate,0.042,0.125,0.833,0.833,False,False
