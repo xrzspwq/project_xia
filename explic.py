@@ -8,13 +8,12 @@ import numpy as np
 import pandas as pd
 import shap
 import dice_ml
-import json
 from Datatset_import import X_train, X_test, datamean, numeriques, y_train
 from comparaison_modeles import Ordre
 from decodage import decoder
 from anchor import anchor_tabular
 from decodage import libelles
-
+import json
 h = joblib.load("modeles/h.joblib")
 #on fait one-hot et la normalisation
 pre = h.named_steps["pretraitement"]   
@@ -219,8 +218,143 @@ def good_format(x):
     elif isinstance(x,np.integer):
         return round(int(x),3)
 
-#def shap_format(i):
-#id =-1
-#for i in range(15):
-#    for j in range(7):
-#        
+"""
+######################################################
+# STEP-6.4 : serialisation des explications en texte structure
+#les memes textes serviront poir le N1, N2, N3 et a tous les LLM plus tard
+"""
+
+#on relit les csv dont on a besoins 
+shap_tab = pd.read_csv("steps_output/etape6_shap.csv")
+anchors_tab = pd.read_csv("steps_output/etape6_anchors.csv")
+dice_tab = pd.read_csv("steps_output/etape6_dice.csv")
+mp = pd.read_csv("steps_output/etape5_mise_au_point_decodees.csv")
+inst = pd.read_csv("steps_output/etape5_instances_decodees.csv")
+
+
+#l'etudiant avec ses valeurs lisibles enfaite on ne donnera pas la vrai classe au LLM
+def texte_instance(ligne):
+    lignes = [f'<instance id="{ligne["id"]}">']
+    for col in ligne.index:
+        if col in ["id", "vraie", "predite", "p_Dropout", "p_Enrolled", "p_Graduate"]:
+            continue
+        valeur = ligne[col]
+        if isinstance(valeur, float):
+            valeur = round(valeur, 2)
+        lignes.append(f"{col} = {valeur}")
+    lignes.append("</instance>")
+    return "\n".join(lignes)
+
+
+# la prediction de h avec ces proba
+def texte_prediction(ligne):
+    texte = '<prediction classe="' + ligne["predite"] + '">\n'
+    for classe in ["Dropout", "Enrolled", "Graduate"]:
+        proba = round(ligne["p_" + classe], 3)
+        texte = texte + "P(" + classe + ") = " + str(proba) + "\n"
+    texte = texte + "</prediction>"
+    return texte
+
+# pour sahp on prend les 7 variables et la ligne autres variables avec le sens de chaque contribution
+def texte_shap(id_):
+    # les 8 lignes de cet etudiant dans le tableau SHAP
+    t = shap_tab[shap_tab["id"] == id_]
+    classe = t["classe_expliquee"].iloc[0]
+
+    texte = '<explication_xai methode="SHAP" classe="' + classe + '">\n'
+
+    for i in range(len(t)):
+        variable = t["variable"].iloc[i]
+        valeur = t["valeur"].iloc[i]
+        contribution = round(t["contribution"].iloc[i], 3)
+
+        if variable == "autres variables":
+            texte = texte + "autres variables : contribution totale " + str(contribution) + "\n"
+        else:
+            if contribution > 0:
+                sens = "augmente"
+            else:
+                sens = "diminue"
+            texte = texte + str(contribution) + " " + variable + " = " + str(valeur) + " (" + sens + " le score de " + classe + ")\n"
+
+    texte = texte + "</explication_xai>"
+    return texte
+
+
+#pour lancre on met la regle sa precision et sa couverture
+def texte_anchors(id_):
+    # on recupere la regle de l'etudiant
+    r = anchors_tab[anchors_tab["id"] == id_].iloc[0]
+
+    texte = '<explication_xai methode="Anchors" classe="' + r["classe"] + '">\n'
+    texte += "SI " + r["regle"] + " ALORS " + r["classe"] + "\n"
+    texte += "precision : " + str(r["precision"]) + "\n"
+    texte += "couverture : " + str(r["couverture"]) + "\n"
+    texte += "</explication_xai>"
+    return texte
+
+
+#pour dice on met les changements ou l'absence de contrefactuel realiste
+def texte_dice(id_):
+    #on recupere le contrefactuel de chaque etudiant
+    r = dice_tab[dice_tab["id"] == id_].iloc[0]
+
+    texte = '<explication_xai methode="Contrefactuel" classe_predite="' + r["classe_predite"]
+    texte += '" classe_visee="' + r["classe_visee"] + '">\n'
+
+    if r["nouvelle_prediction"] == "aucun contrefactuel realiste":
+        texte += "aucun contrefactuel realiste trouve\n"
+    else:
+       
+        for changement in r["changements"].split(" ; "):
+            texte += "- " + changement + "\n"
+        texte += "nouvelle prediction : " + r["nouvelle_prediction"] + "\n"
+
+    texte += "</explication_xai>"
+    return texte
+
+
+#on va faire un dico par etudiant 
+def tous_les_textes(ligne, groupe):
+    id_ = int(ligne["id"])
+    return {
+        "groupe": groupe,
+        "instance": texte_instance(ligne),
+        "prediction": texte_prediction(ligne),
+        "SHAP": texte_shap(id_),
+        "Anchors": texte_anchors(id_),
+        "Contrefactuel": texte_dice(id_),
+    }
+
+sorties = {}
+
+#les 3 etudiant pour mise au point
+for i in range(len(mp)):
+    ligne = mp.iloc[i]
+    sorties[int(ligne["id"])] = tous_les_textes(ligne, "mise_au_point")
+
+#les 15 de levaluation
+for i in range(len(inst)):
+    ligne = inst.iloc[i]
+    sorties[int(ligne["id"])] = tous_les_textes(ligne, "evaluation")
+
+# le json pour les llm a leptape dapres
+fichier = open("steps_output/etape6_serialisation.json", "w", encoding="utf-8")
+json.dump(sorties, fichier, ensure_ascii=False, indent=2)
+fichier.close()
+
+
+# un fichier texte pour relire facilement
+fichier = open("steps_output/etape6_serialisation.txt", "w", encoding="utf-8")
+
+for id_ in sorties:
+    blocs = sorties[id_]
+    fichier.write("===== etudiant " + str(id_) + " (" + blocs["groupe"] + ") =====\n")
+    fichier.write(blocs["instance"] + "\n\n")
+    fichier.write(blocs["prediction"] + "\n\n")
+    fichier.write(blocs["SHAP"] + "\n\n")
+    fichier.write(blocs["Anchors"] + "\n\n")
+    fichier.write(blocs["Contrefactuel"] + "\n\n")
+
+fichier.close()
+

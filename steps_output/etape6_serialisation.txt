@@ -1,0 +1,1235 @@
+===== etudiant 2296 (mise_au_point) =====
+<instance id="2296">
+Situation matrimoniale = célibataire
+Mode d'inscription = Changement de filière
+Ordre d'inscription = 2
+Filière = Gestion
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 126.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement secondaire - 12e année de scolarité ou équiv.
+Diplôme du père = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Profession de la mère = Techniciennes et professions de niveau intermédiaire
+Profession du père = Techniciens et professions de niveau intermédiaire
+Note d'admission = 100.0
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 22
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 11
+Unités d'enseignement du 1er semestre (validées) = 0
+Unités d'enseignement du 1er semestre (note) = 0.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 7
+Unités d'enseignement du 2e semestre (approuvées) = 1
+Unités d'enseignement du 2e semestre (notes) = 10.0
+Unités d'enseignement du 2e semestre (sans évaluations) = 1
+Taux de chômage = 16.2
+Taux d'inflation = 0.3
+PIB = -0.92
+</instance>
+
+<prediction classe="Dropout">
+P(Dropout) = 0.57
+P(Enrolled) = 0.427
+P(Graduate) = 0.003
+</prediction>
+
+<explication_xai methode="SHAP" classe="Dropout">
+1.449 Unités d'enseignement du 2e semestre (approuvées) = 1 (augmente le score de Dropout)
+1.041 Unités d'enseignement du 1er semestre (validées) = 0 (augmente le score de Dropout)
+-0.346 Unités d'enseignement du 2e semestre (inscriptions) = 5 (diminue le score de Dropout)
+0.328 Taux de chômage = 16.2 (augmente le score de Dropout)
+-0.159 Filière = Gestion (diminue le score de Dropout)
+-0.158 Frais de scolarité à jour = oui (diminue le score de Dropout)
+-0.138 Unités d'enseignement 1er semestre (inscrites) = 5 (diminue le score de Dropout)
+autres variables : contribution totale -0.14
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Dropout">
+SI Unités d'enseignement du 2e semestre (approuvées) <= 2.00 ET Unités d'enseignement du 2e semestre (notes) <= 10.75 ET Taux de chômage > 13.90 ALORS Dropout
+precision : 0.968
+couverture : 0.048
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Dropout" classe_visee="Graduate">
+aucun contrefactuel realiste trouve
+</explication_xai>
+
+===== etudiant 3155 (mise_au_point) =====
+<instance id="3155">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 2
+Filière = Gestion
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 130.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Diplôme du père = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Travailleurs non qualifiés
+Note d'admission = 117.8
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 18
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 8
+Unités d'enseignement du 1er semestre (validées) = 2
+Unités d'enseignement du 1er semestre (note) = 10.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 9
+Unités d'enseignement du 2e semestre (approuvées) = 3
+Unités d'enseignement du 2e semestre (notes) = 11.33
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 7.6
+Taux d'inflation = 2.6
+PIB = 0.32
+</instance>
+
+<prediction classe="Enrolled">
+P(Dropout) = 0.139
+P(Enrolled) = 0.807
+P(Graduate) = 0.054
+</prediction>
+
+<explication_xai methode="SHAP" classe="Enrolled">
+0.29 Unités d'enseignement du 1er semestre (validées) = 2 (augmente le score de Enrolled)
+0.233 Taux de chômage = 7.6 (augmente le score de Enrolled)
+0.203 Filière = Gestion (augmente le score de Enrolled)
+0.094 Unités d'enseignement du 2e semestre (approuvées) = 3 (augmente le score de Enrolled)
+0.088 Unités d'enseignement du 2e semestre (évaluations) = 9 (augmente le score de Enrolled)
+0.067 Boursier = non (augmente le score de Enrolled)
+0.064 Profession de la mère = Travailleuses non qualifiées (augmente le score de Enrolled)
+autres variables : contribution totale 0.117
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Enrolled">
+SI Unités d'enseignement du 1er semestre (validées) <= 3.00 ET Unités d'enseignement du 2e semestre (approuvées) > 2.00 ET Âge à l'inscription <= 25.00 ET Frais de scolarité à jour = oui ET Unités d'enseignement du 2e semestre (évaluations) > 6.00 ET Unités d'enseignement du 2e semestre (valorisées) <= 0.00 ET Boursier = non ET Unités d'enseignement du 2e semestre (notes) > 10.75 ET Ordre d'inscription <= 2.00 ET Diplôme antérieur (niveau) <= 140.00 ET Taux d'inflation > 0.30 ALORS Enrolled
+precision : 0.952
+couverture : 0.012
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Enrolled" classe_visee="Graduate">
+- Unités d'enseignement du 1er semestre (validées) : 2.0 -> 5.0
+- Unités d'enseignement du 1er semestre (note) : 10.0 -> 19.0
+- Unités d'enseignement du 2e semestre (approuvées) : 3.0 -> 5.0
+- Unités d'enseignement du 2e semestre (notes) : 11.33 -> 19.2
+nouvelle prediction : Graduate
+</explication_xai>
+
+===== etudiant 890 (mise_au_point) =====
+<instance id="890">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 2
+Filière = Journalisme et communication
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 159.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement secondaire - 12e année de scolarité ou équiv.
+Diplôme du père = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Travailleurs non qualifiés
+Note d'admission = 151.3
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 18
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 6
+Unités d'enseignement du 1er semestre (évaluations) = 6
+Unités d'enseignement du 1er semestre (validées) = 6
+Unités d'enseignement du 1er semestre (note) = 14.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 6
+Unités d'enseignement du 2e semestre (évaluations) = 6
+Unités d'enseignement du 2e semestre (approuvées) = 6
+Unités d'enseignement du 2e semestre (notes) = 14.67
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 10.8
+Taux d'inflation = 1.4
+PIB = 1.74
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.042
+P(Enrolled) = 0.125
+P(Graduate) = 0.833
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+0.782 Unités d'enseignement du 2e semestre (approuvées) = 6 (augmente le score de Graduate)
+0.429 Unités d'enseignement du 1er semestre (validées) = 6 (augmente le score de Graduate)
+-0.181 Filière = Journalisme et communication (diminue le score de Graduate)
+0.165 Unités d'enseignement du 2e semestre (évaluations) = 6 (augmente le score de Graduate)
+0.159 Unités d'enseignement du 2e semestre (notes) = 14.67 (augmente le score de Graduate)
+0.118 Note d'admission = 151.3 (augmente le score de Graduate)
+-0.112 Boursier = non (diminue le score de Graduate)
+autres variables : contribution totale 0.595
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Unités d'enseignement du 2e semestre (approuvées) > 5.00 ET Unités d'enseignement du 2e semestre (notes) > 13.33 ET Unités d'enseignement du 2e semestre (évaluations) <= 6.00 ALORS Graduate
+precision : 0.986
+couverture : 0.038
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Unités d'enseignement du 1er semestre (note) : 14.0 -> 12.6
+- Unités d'enseignement du 2e semestre (approuvées) : 6.0 -> 0.0
+nouvelle prediction : Dropout
+</explication_xai>
+
+===== etudiant 3423 (evaluation) =====
+<instance id="3423">
+Situation matrimoniale = marié(e)
+Mode d'inscription = Plus de 23 ans
+Ordre d'inscription = 1
+Filière = Gestion (soirée)
+Fréquentation en journée/en soirée = soirée
+Diplôme antérieur = Enseignement supérieur - degree
+Diplôme antérieur (niveau) = 130.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement supérieur - degree
+Diplôme du père = Enseignement secondaire - 12e année de scolarité ou équiv.
+Profession de la mère = Représentantes du pouvoir législatif et d'organes exécutifs, directrices et cadres dirigeants
+Profession du père = Professions des forces armées
+Note d'admission = 160.0
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 30
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 5
+Unités d'enseignement du 1er semestre (validées) = 5
+Unités d'enseignement du 1er semestre (note) = 14.6
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 5
+Unités d'enseignement du 2e semestre (approuvées) = 5
+Unités d'enseignement du 2e semestre (notes) = 15.4
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 12.7
+Taux d'inflation = 3.7
+PIB = -1.7
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.127
+P(Enrolled) = 0.2
+P(Graduate) = 0.673
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+-0.411 Filière = Gestion (soirée) (diminue le score de Graduate)
+0.366 Unités d'enseignement du 2e semestre (inscriptions) = 5 (augmente le score de Graduate)
+0.29 Unités d'enseignement du 2e semestre (approuvées) = 5 (augmente le score de Graduate)
+0.246 Unités d'enseignement du 2e semestre (évaluations) = 5 (augmente le score de Graduate)
+0.199 Unités d'enseignement 1er semestre (inscrites) = 5 (augmente le score de Graduate)
+0.185 Unités d'enseignement du 2e semestre (notes) = 15.4 (augmente le score de Graduate)
+0.16 Note d'admission = 160.0 (augmente le score de Graduate)
+autres variables : contribution totale 0.249
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Unités d'enseignement du 2e semestre (évaluations) <= 6.00 ET Unités d'enseignement du 2e semestre (notes) > 13.33 ET Unités d'enseignement du 1er semestre (évaluations) <= 8.00 ET Unités d'enseignement du 2e semestre (approuvées) > 2.00 ALORS Graduate
+precision : 0.966
+couverture : 0.053
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Unités d'enseignement du 1er semestre (validées) : 5.0 -> 3.0
+- Unités d'enseignement du 2e semestre (notes) : 15.4 -> 6.6
+nouvelle prediction : Dropout
+</explication_xai>
+
+===== etudiant 3245 (evaluation) =====
+<instance id="3245">
+Situation matrimoniale = célibataire
+Mode d'inscription = Changement de filière
+Ordre d'inscription = 1
+Filière = Journalisme et communication
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 129.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement secondaire - 12e année de scolarité ou équiv.
+Diplôme du père = Enseignement secondaire - 12e année de scolarité ou équiv.
+Profession de la mère = Personnel administratif
+Profession du père = Opérateurs d'installations et de machines et ouvriers de l'assemblage
+Note d'admission = 129.0
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = non
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 21
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 6
+Unités d'enseignement du 1er semestre (évaluations) = 7
+Unités d'enseignement du 1er semestre (validées) = 6
+Unités d'enseignement du 1er semestre (note) = 12.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 6
+Unités d'enseignement du 2e semestre (évaluations) = 6
+Unités d'enseignement du 2e semestre (approuvées) = 6
+Unités d'enseignement du 2e semestre (notes) = 12.0
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 10.8
+Taux d'inflation = 1.4
+PIB = 1.74
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.273
+P(Enrolled) = 0.316
+P(Graduate) = 0.411
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+-0.816 Frais de scolarité à jour = non (diminue le score de Graduate)
+0.782 Unités d'enseignement du 2e semestre (approuvées) = 6 (augmente le score de Graduate)
+0.429 Unités d'enseignement du 1er semestre (validées) = 6 (augmente le score de Graduate)
+-0.194 Mode d'inscription = Changement de filière (diminue le score de Graduate)
+-0.181 Filière = Journalisme et communication (diminue le score de Graduate)
+0.165 Unités d'enseignement du 2e semestre (évaluations) = 6 (augmente le score de Graduate)
+-0.112 Boursier = non (diminue le score de Graduate)
+autres variables : contribution totale 0.476
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Unités d'enseignement du 2e semestre (approuvées) > 5.00 ET Unités d'enseignement du 1er semestre (validées) > 5.00 ET Unités d'enseignement du 2e semestre (évaluations) <= 6.00 ALORS Graduate
+precision : 0.99
+couverture : 0.066
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Unités d'enseignement du 1er semestre (note) : 12.0 -> 10.9
+- Unités d'enseignement du 2e semestre (approuvées) : 6.0 -> 1.0
+nouvelle prediction : Dropout
+</explication_xai>
+
+===== etudiant 2292 (evaluation) =====
+<instance id="2292">
+Situation matrimoniale = célibataire
+Mode d'inscription = 3ème phase - contingent général
+Ordre d'inscription = 1
+Filière = Gestion
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 131.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Inconnu
+Diplôme du père = Inconnu
+Profession de la mère = Autre situation
+Profession du père = Autre situation
+Note d'admission = 131.0
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 22
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 11
+Unités d'enseignement du 1er semestre (validées) = 3
+Unités d'enseignement du 1er semestre (note) = 13.67
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 10
+Unités d'enseignement du 2e semestre (approuvées) = 3
+Unités d'enseignement du 2e semestre (notes) = 11.33
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 9.4
+Taux d'inflation = -0.8
+PIB = -3.12
+</instance>
+
+<prediction classe="Dropout">
+P(Dropout) = 0.7
+P(Enrolled) = 0.189
+P(Graduate) = 0.111
+</prediction>
+
+<explication_xai methode="SHAP" classe="Dropout">
+0.599 Unités d'enseignement du 2e semestre (approuvées) = 3 (augmente le score de Dropout)
+0.376 Unités d'enseignement du 1er semestre (validées) = 3 (augmente le score de Dropout)
+0.371 Diplôme du père = Inconnu (augmente le score de Dropout)
+0.354 Diplôme de la mère = Inconnu (augmente le score de Dropout)
+-0.346 Unités d'enseignement du 2e semestre (inscriptions) = 5 (diminue le score de Dropout)
+0.323 Profession du père = Autre situation (augmente le score de Dropout)
+0.296 Profession de la mère = Autre situation (augmente le score de Dropout)
+autres variables : contribution totale -0.917
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Dropout">
+SI Unités d'enseignement du 2e semestre (approuvées) <= 5.00 ET Unités d'enseignement du 1er semestre (validées) <= 3.00 ET Diplôme de la mère = Inconnu ET Diplôme du père = Inconnu ET Taux d'inflation <= 0.30 ALORS Dropout
+precision : 0.992
+couverture : 0.002
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Dropout" classe_visee="Graduate">
+- Unités d'enseignement du 2e semestre (approuvées) : 3.0 -> 5.0
+- Unités d'enseignement du 2e semestre (notes) : 11.33 -> 15.8
+nouvelle prediction : Graduate
+</explication_xai>
+
+===== etudiant 3103 (evaluation) =====
+<instance id="3103">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 1
+Filière = Animation et design multimédia
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 180.0
+Nationalité = Brésilienne ;
+Diplôme de la mère = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Diplôme du père = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Travailleurs non qualifiés
+Note d'admission = 152.7
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = oui
+Frais de scolarité à jour = non
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 27
+Étudiant international = oui
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 0
+Unités d'enseignement du 1er semestre (évaluations) = 0
+Unités d'enseignement du 1er semestre (validées) = 0
+Unités d'enseignement du 1er semestre (note) = 0.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 0
+Unités d'enseignement du 2e semestre (évaluations) = 0
+Unités d'enseignement du 2e semestre (approuvées) = 0
+Unités d'enseignement du 2e semestre (notes) = 0.0
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 7.6
+Taux d'inflation = 2.6
+PIB = 0.32
+</instance>
+
+<prediction classe="Dropout">
+P(Dropout) = 0.859
+P(Enrolled) = 0.099
+P(Graduate) = 0.042
+</prediction>
+
+<explication_xai methode="SHAP" classe="Dropout">
+1.874 Unités d'enseignement du 2e semestre (approuvées) = 0 (augmente le score de Dropout)
+-1.784 Unités d'enseignement du 2e semestre (inscriptions) = 0 (diminue le score de Dropout)
+1.169 Frais de scolarité à jour = non (augmente le score de Dropout)
+1.041 Unités d'enseignement du 1er semestre (validées) = 0 (augmente le score de Dropout)
+-0.691 Unités d'enseignement 1er semestre (inscrites) = 0 (diminue le score de Dropout)
+0.569 Unités d'enseignement du 2e semestre (notes) = 0.0 (augmente le score de Dropout)
+-0.438 Filière = Animation et design multimédia (diminue le score de Dropout)
+autres variables : contribution totale -0.004
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Dropout">
+SI Unités d'enseignement du 2e semestre (approuvées) <= 2.00 ET Frais de scolarité à jour = non ALORS Dropout
+precision : 0.992
+couverture : 0.077
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Dropout" classe_visee="Graduate">
+- Frais de scolarité à jour : 0.0 -> 1.0
+- Unités d'enseignement du 1er semestre (note) : 0.0 -> 14.4
+- Unités d'enseignement du 2e semestre (notes) : 0.0 -> 14.4
+nouvelle prediction : Graduate
+</explication_xai>
+
+===== etudiant 2289 (evaluation) =====
+<instance id="2289">
+Situation matrimoniale = célibataire
+Mode d'inscription = Plus de 23 ans
+Ordre d'inscription = 1
+Filière = Gestion (soirée)
+Fréquentation en journée/en soirée = soirée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 133.1
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement supérieur - degree
+Diplôme du père = Enseignement de base 2e cycle (6e/7e/8e année) ou équiv.
+Profession de la mère = Spécialistes des activités intellectuelles et scientifiques
+Profession du père = Travailleurs qualifiés de l'industrie, de la construction et artisans
+Note d'admission = 121.7
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 31
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 5
+Unités d'enseignement du 1er semestre (validées) = 0
+Unités d'enseignement du 1er semestre (note) = 0.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 7
+Unités d'enseignement du 2e semestre (approuvées) = 0
+Unités d'enseignement du 2e semestre (notes) = 0.0
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 13.9
+Taux d'inflation = -0.3
+PIB = 0.79
+</instance>
+
+<prediction classe="Dropout">
+P(Dropout) = 0.88
+P(Enrolled) = 0.12
+P(Graduate) = 0.0
+</prediction>
+
+<explication_xai methode="SHAP" classe="Dropout">
+1.874 Unités d'enseignement du 2e semestre (approuvées) = 0 (augmente le score de Dropout)
+1.041 Unités d'enseignement du 1er semestre (validées) = 0 (augmente le score de Dropout)
+0.569 Unités d'enseignement du 2e semestre (notes) = 0.0 (augmente le score de Dropout)
+-0.346 Unités d'enseignement du 2e semestre (inscriptions) = 5 (diminue le score de Dropout)
+0.263 Filière = Gestion (soirée) (augmente le score de Dropout)
+0.165 Taux de chômage = 13.9 (augmente le score de Dropout)
+0.16 Mode d'inscription = Plus de 23 ans (augmente le score de Dropout)
+autres variables : contribution totale -0.396
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Dropout">
+SI Unités d'enseignement du 2e semestre (approuvées) <= 2.00 ET Âge à l'inscription > 25.00 ET Unités d'enseignement du 2e semestre (notes) <= 10.75 ALORS Dropout
+precision : 0.97
+couverture : 0.083
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Dropout" classe_visee="Graduate">
+aucun contrefactuel realiste trouve
+</explication_xai>
+
+===== etudiant 1859 (evaluation) =====
+<instance id="1859">
+Situation matrimoniale = marié(e)
+Mode d'inscription = Transfert
+Ordre d'inscription = 1
+Filière = Gestion (soirée)
+Fréquentation en journée/en soirée = soirée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 130.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement supérieur - degree
+Diplôme du père = Enseignement supérieur - licence
+Profession de la mère = Spécialistes des activités intellectuelles et scientifiques
+Profession du père = Spécialistes des activités intellectuelles et scientifiques
+Note d'admission = 130.0
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 27
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 2
+Unités d'enseignement 1er semestre (inscrites) = 2
+Unités d'enseignement du 1er semestre (évaluations) = 2
+Unités d'enseignement du 1er semestre (validées) = 2
+Unités d'enseignement du 1er semestre (note) = 12.5
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 6
+Unités d'enseignement du 2e semestre (approuvées) = 2
+Unités d'enseignement du 2e semestre (notes) = 12.5
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 12.7
+Taux d'inflation = 3.7
+PIB = -1.7
+</instance>
+
+<prediction classe="Dropout">
+P(Dropout) = 0.531
+P(Enrolled) = 0.429
+P(Graduate) = 0.04
+</prediction>
+
+<explication_xai methode="SHAP" classe="Dropout">
+1.024 Unités d'enseignement du 2e semestre (approuvées) = 2 (augmente le score de Dropout)
+0.598 Unités d'enseignement du 1er semestre (validées) = 2 (augmente le score de Dropout)
+-0.469 Unités d'enseignement 1er semestre (inscrites) = 2 (diminue le score de Dropout)
+-0.346 Unités d'enseignement du 2e semestre (inscriptions) = 5 (diminue le score de Dropout)
+0.263 Filière = Gestion (soirée) (augmente le score de Dropout)
+-0.245 Profession du père = Spécialistes des activités intellectuelles et scientifiques (diminue le score de Dropout)
+0.162 Mode d'inscription = Transfert (augmente le score de Dropout)
+autres variables : contribution totale -0.05
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Dropout">
+SI Unités d'enseignement du 2e semestre (approuvées) <= 2.00 ET Âge à l'inscription > 25.00 ET Unités d'enseignement du 2e semestre (évaluations) <= 6.00 ET Taux de chômage > 11.10 ALORS Dropout
+precision : 0.979
+couverture : 0.028
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Dropout" classe_visee="Graduate">
+aucun contrefactuel realiste trouve
+</explication_xai>
+
+===== etudiant 1153 (evaluation) =====
+<instance id="1153">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 1
+Filière = Soins infirmiers
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 138.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement de base 2e cycle (6e/7e/8e année) ou équiv.
+Diplôme du père = Enseignement secondaire - 12e année de scolarité ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Personnel administratif
+Note d'admission = 127.5
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 19
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 7
+Unités d'enseignement du 1er semestre (évaluations) = 10
+Unités d'enseignement du 1er semestre (validées) = 5
+Unités d'enseignement du 1er semestre (note) = 12.94
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 7
+Unités d'enseignement du 2e semestre (évaluations) = 7
+Unités d'enseignement du 2e semestre (approuvées) = 5
+Unités d'enseignement du 2e semestre (notes) = 13.76
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 16.2
+Taux d'inflation = 0.3
+PIB = -0.92
+</instance>
+
+<prediction classe="Enrolled">
+P(Dropout) = 0.235
+P(Enrolled) = 0.487
+P(Graduate) = 0.279
+</prediction>
+
+<explication_xai methode="SHAP" classe="Enrolled">
+-0.27 Taux de chômage = 16.2 (diminue le score de Enrolled)
+-0.09 Unités d'enseignement du 2e semestre (évaluations) = 7 (diminue le score de Enrolled)
+0.08 Filière = Soins infirmiers (augmente le score de Enrolled)
+0.073 Unités d'enseignement du 2e semestre (notes) = 13.76 (augmente le score de Enrolled)
+0.069 Unités d'enseignement du 1er semestre (évaluations) = 10 (augmente le score de Enrolled)
+0.067 Boursier = non (augmente le score de Enrolled)
+-0.065 Diplôme de la mère = Enseignement de base 2e cycle (6e/7e/8e année) ou équiv. (diminue le score de Enrolled)
+autres variables : contribution totale 0.232
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Enrolled">
+SI Unités d'enseignement du 1er semestre (validées) <= 5.00 ET Filière = Soins infirmiers ET 2.00 < Unités d'enseignement du 2e semestre (approuvées) <= 6.00 ET Unités d'enseignement du 1er semestre (évaluations) > 8.00 ET Unités d'enseignement du 2e semestre (évaluations) > 6.00 ET Âge à l'inscription <= 25.00 ET Frais de scolarité à jour = oui ET Boursier = non ET Unités d'enseignement du 2e semestre (notes) > 10.75 ET Unités d'enseignement du 2e semestre (valorisées) <= 0.00 ET Ordre d'inscription <= 2.00 ET Unités d'enseignement 1er semestre (inscrites) > 6.00 ET Unités d'enseignement 1er semestre (valorisées) <= 0.00 ALORS Enrolled
+precision : 0.952
+couverture : 0.002
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Enrolled" classe_visee="Graduate">
+- Unités d'enseignement du 1er semestre (validées) : 5.0 -> 6.0
+- Unités d'enseignement du 1er semestre (note) : 12.94 -> 18.7
+nouvelle prediction : Graduate
+</explication_xai>
+
+===== etudiant 591 (evaluation) =====
+<instance id="591">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 1
+Filière = Soins infirmiers
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 133.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement supérieur - degree
+Diplôme du père = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Profession de la mère = Spécialistes des activités intellectuelles et scientifiques
+Profession du père = Opérateurs d'installations et de machines et ouvriers de l'assemblage
+Note d'admission = 126.7
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 19
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 7
+Unités d'enseignement du 1er semestre (évaluations) = 12
+Unités d'enseignement du 1er semestre (validées) = 4
+Unités d'enseignement du 1er semestre (note) = 12.45
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 7
+Unités d'enseignement du 2e semestre (évaluations) = 11
+Unités d'enseignement du 2e semestre (approuvées) = 5
+Unités d'enseignement du 2e semestre (notes) = 11.7
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 16.2
+Taux d'inflation = 0.3
+PIB = -0.92
+</instance>
+
+<prediction classe="Enrolled">
+P(Dropout) = 0.197
+P(Enrolled) = 0.728
+P(Graduate) = 0.075
+</prediction>
+
+<explication_xai methode="SHAP" classe="Enrolled">
+-0.27 Taux de chômage = 16.2 (diminue le score de Enrolled)
+0.266 Unités d'enseignement du 2e semestre (évaluations) = 11 (augmente le score de Enrolled)
+0.146 Unités d'enseignement du 1er semestre (évaluations) = 12 (augmente le score de Enrolled)
+0.138 Diplôme de la mère = Enseignement supérieur - degree (augmente le score de Enrolled)
+0.08 Filière = Soins infirmiers (augmente le score de Enrolled)
+0.075 Unités d'enseignement du 1er semestre (validées) = 4 (augmente le score de Enrolled)
+0.067 Boursier = non (augmente le score de Enrolled)
+autres variables : contribution totale 0.358
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Enrolled">
+SI Unités d'enseignement du 2e semestre (évaluations) > 10.00 ET 2.00 < Unités d'enseignement du 2e semestre (approuvées) <= 5.00 ET Frais de scolarité à jour = oui ET Boursier = non ET Âge à l'inscription <= 25.00 ET Unités d'enseignement du 1er semestre (évaluations) > 8.00 ET Diplôme du père = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv. ALORS Enrolled
+precision : 0.992
+couverture : 0.006
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Enrolled" classe_visee="Graduate">
+- Unités d'enseignement du 1er semestre (validées) : 4.0 -> 7.0
+- Unités d'enseignement du 2e semestre (approuvées) : 5.0 -> 7.0
+nouvelle prediction : Graduate
+</explication_xai>
+
+===== etudiant 2373 (evaluation) =====
+<instance id="2373">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 2
+Filière = Publicité et gestion marketing
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 117.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement supérieur - degree
+Diplôme du père = Enseignement secondaire - 12e année de scolarité ou équiv.
+Profession de la mère = Techniciennes et professions de niveau intermédiaire
+Profession du père = Personnel des services directs aux particuliers, de la sécurité et vendeurs
+Note d'admission = 110.7
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 20
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 6
+Unités d'enseignement du 1er semestre (évaluations) = 10
+Unités d'enseignement du 1er semestre (validées) = 5
+Unités d'enseignement du 1er semestre (note) = 14.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 6
+Unités d'enseignement du 2e semestre (évaluations) = 10
+Unités d'enseignement du 2e semestre (approuvées) = 6
+Unités d'enseignement du 2e semestre (notes) = 12.0
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 11.1
+Taux d'inflation = 0.6
+PIB = 2.02
+</instance>
+
+<prediction classe="Enrolled">
+P(Dropout) = 0.056
+P(Enrolled) = 0.646
+P(Graduate) = 0.298
+</prediction>
+
+<explication_xai methode="SHAP" classe="Enrolled">
+0.2 Profession de la mère = Techniciennes et professions de niveau intermédiaire (augmente le score de Enrolled)
+0.177 Unités d'enseignement du 2e semestre (évaluations) = 10 (augmente le score de Enrolled)
+0.138 Diplôme de la mère = Enseignement supérieur - degree (augmente le score de Enrolled)
+0.138 Profession du père = Personnel des services directs aux particuliers, de la sécurité et vendeurs (augmente le score de Enrolled)
+-0.109 Filière = Publicité et gestion marketing (diminue le score de Enrolled)
+-0.106 Unités d'enseignement du 2e semestre (approuvées) = 6 (diminue le score de Enrolled)
+0.082 Diplôme antérieur (niveau) = 117.0 (augmente le score de Enrolled)
+autres variables : contribution totale 0.222
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Enrolled">
+SI Unités d'enseignement du 1er semestre (validées) <= 5.00 ET Unités d'enseignement du 2e semestre (évaluations) > 8.00 ET Frais de scolarité à jour = oui ET Âge à l'inscription <= 25.00 ET Unités d'enseignement du 2e semestre (notes) > 10.75 ET Boursier = non ET Unités d'enseignement du 1er semestre (évaluations) > 8.00 ET Unités d'enseignement du 2e semestre (valorisées) <= 0.00 ET Unités d'enseignement du 2e semestre (approuvées) > 2.00 ET Taux de chômage <= 13.90 ET Note d'admission <= 126.00 ET Unités d'enseignement du 1er semestre (note) > 11.00 ET Situation matrimoniale = célibataire ET Diplôme antérieur (niveau) <= 125.00 ALORS Enrolled
+precision : 0.971
+couverture : 0.009
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Enrolled" classe_visee="Graduate">
+aucun contrefactuel realiste trouve
+</explication_xai>
+
+===== etudiant 4311 (evaluation) =====
+<instance id="4311">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 6
+Filière = Ingénierie informatique
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 135.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement supérieur - licence
+Diplôme du père = Enseignement secondaire - 12e année de scolarité ou équiv.
+Profession de la mère = Techniciennes et professions de niveau intermédiaire
+Profession du père = Personnel des services directs aux particuliers, de la sécurité et vendeurs
+Note d'admission = 123.5
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = homme
+Boursier = non
+Âge à l'inscription = 18
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 10
+Unités d'enseignement du 1er semestre (validées) = 0
+Unités d'enseignement du 1er semestre (note) = 0.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 10
+Unités d'enseignement du 2e semestre (approuvées) = 1
+Unités d'enseignement du 2e semestre (notes) = 10.0
+Unités d'enseignement du 2e semestre (sans évaluations) = 3
+Taux de chômage = 7.6
+Taux d'inflation = 2.6
+PIB = 0.32
+</instance>
+
+<prediction classe="Enrolled">
+P(Dropout) = 0.215
+P(Enrolled) = 0.782
+P(Graduate) = 0.003
+</prediction>
+
+<explication_xai methode="SHAP" classe="Enrolled">
+0.524 Filière = Ingénierie informatique (augmente le score de Enrolled)
+0.506 Unités d'enseignement du 1er semestre (validées) = 0 (augmente le score de Enrolled)
+-0.34 Ordre d'inscription = 6 (diminue le score de Enrolled)
+-0.254 Unités d'enseignement du 2e semestre (sans évaluations) = 3 (diminue le score de Enrolled)
+0.233 Taux de chômage = 7.6 (augmente le score de Enrolled)
+0.228 Unités d'enseignement du 2e semestre (approuvées) = 1 (augmente le score de Enrolled)
+0.2 Profession de la mère = Techniciennes et professions de niveau intermédiaire (augmente le score de Enrolled)
+autres variables : contribution totale 0.864
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Enrolled">
+SI Unités d'enseignement du 1er semestre (validées) <= 3.00 ET Filière = Ingénierie informatique ET Diplôme de la mère = Enseignement supérieur - licence ET Mode d'inscription = 1ère phase - contingent général ET Unités d'enseignement du 2e semestre (évaluations) > 6.00 ALORS Enrolled
+precision : 0.961
+couverture : 0.0
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Enrolled" classe_visee="Graduate">
+aucun contrefactuel realiste trouve
+</explication_xai>
+
+===== etudiant 2927 (evaluation) =====
+<instance id="2927">
+Situation matrimoniale = célibataire
+Mode d'inscription = 1ère phase - contingent général
+Ordre d'inscription = 1
+Filière = Gestion
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 158.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Diplôme du père = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Travailleurs qualifiés de l'industrie, de la construction et artisans
+Note d'admission = 130.0
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 20
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 5
+Unités d'enseignement du 1er semestre (évaluations) = 8
+Unités d'enseignement du 1er semestre (validées) = 4
+Unités d'enseignement du 1er semestre (note) = 11.25
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 5
+Unités d'enseignement du 2e semestre (évaluations) = 7
+Unités d'enseignement du 2e semestre (approuvées) = 5
+Unités d'enseignement du 2e semestre (notes) = 10.4
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 7.6
+Taux d'inflation = 2.6
+PIB = 0.32
+</instance>
+
+<prediction classe="Enrolled">
+P(Dropout) = 0.046
+P(Enrolled) = 0.557
+P(Graduate) = 0.396
+</prediction>
+
+<explication_xai methode="SHAP" classe="Enrolled">
+0.233 Taux de chômage = 7.6 (augmente le score de Enrolled)
+0.203 Filière = Gestion (augmente le score de Enrolled)
+-0.131 Diplôme antérieur (niveau) = 158.0 (diminue le score de Enrolled)
+-0.09 Unités d'enseignement du 2e semestre (évaluations) = 7 (diminue le score de Enrolled)
+0.089 Profession du père = Travailleurs qualifiés de l'industrie, de la construction et artisans (augmente le score de Enrolled)
+0.075 Unités d'enseignement du 1er semestre (validées) = 4 (augmente le score de Enrolled)
+0.067 Boursier = non (augmente le score de Enrolled)
+autres variables : contribution totale 0.165
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Enrolled">
+SI Unités d'enseignement du 1er semestre (validées) <= 5.00 ET Unités d'enseignement du 2e semestre (évaluations) > 6.00 ET Filière = Gestion ET 2.00 < Unités d'enseignement du 2e semestre (approuvées) <= 5.00 ET Frais de scolarité à jour = oui ET Unités d'enseignement du 1er semestre (évaluations) > 6.00 ET Boursier = non ET Âge à l'inscription <= 25.00 ET Ordre d'inscription <= 1.00 ET Unités d'enseignement du 2e semestre (inscriptions) <= 6.00 ET Personne déplacée = oui ALORS Enrolled
+precision : 0.953
+couverture : 0.005
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Enrolled" classe_visee="Graduate">
+- Unités d'enseignement du 1er semestre (validées) : 4.0 -> 5.0
+- Unités d'enseignement du 2e semestre (notes) : 10.4 -> 11.5
+nouvelle prediction : Graduate
+</explication_xai>
+
+===== etudiant 3442 (evaluation) =====
+<instance id="3442">
+Situation matrimoniale = célibataire
+Mode d'inscription = 2ème phase - contingent général
+Ordre d'inscription = 4
+Filière = Tourisme
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 106.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Diplôme du père = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Travailleurs qualifiés de l'industrie, de la construction et artisans
+Note d'admission = 116.9
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = non
+Âge à l'inscription = 20
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 6
+Unités d'enseignement du 1er semestre (évaluations) = 7
+Unités d'enseignement du 1er semestre (validées) = 6
+Unités d'enseignement du 1er semestre (note) = 11.5
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 6
+Unités d'enseignement du 2e semestre (évaluations) = 8
+Unités d'enseignement du 2e semestre (approuvées) = 5
+Unités d'enseignement du 2e semestre (notes) = 12.4
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 11.1
+Taux d'inflation = 0.6
+PIB = 2.02
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.176
+P(Enrolled) = 0.359
+P(Graduate) = 0.464
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+0.429 Unités d'enseignement du 1er semestre (validées) = 6 (augmente le score de Graduate)
+0.29 Unités d'enseignement du 2e semestre (approuvées) = 5 (augmente le score de Graduate)
+-0.112 Boursier = non (diminue le score de Graduate)
+0.11 Frais de scolarité à jour = oui (augmente le score de Graduate)
+-0.095 Profession du père = Travailleurs qualifiés de l'industrie, de la construction et artisans (diminue le score de Graduate)
+0.079 Unités d'enseignement du 2e semestre (notes) = 12.4 (augmente le score de Graduate)
+-0.071 Diplôme antérieur (niveau) = 106.0 (diminue le score de Graduate)
+autres variables : contribution totale 0.104
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Unités d'enseignement du 1er semestre (validées) > 5.00 ET Unités d'enseignement du 2e semestre (notes) > 12.20 ET Unités d'enseignement du 2e semestre (évaluations) <= 8.00 ET Ordre d'inscription > 2.00 ET Diplôme du père = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv. ALORS Graduate
+precision : 0.961
+couverture : 0.015
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Frais de scolarité à jour : 1.0 -> 0.0
+- Unités d'enseignement du 1er semestre (note) : 11.5 -> 1.9
+nouvelle prediction : Dropout
+</explication_xai>
+
+===== etudiant 2111 (evaluation) =====
+<instance id="2111">
+Situation matrimoniale = célibataire
+Mode d'inscription = 2ème phase - contingent général
+Ordre d'inscription = 1
+Filière = Agronomie
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 131.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Diplôme du père = Enseignement secondaire - 12e année de scolarité ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Spécialistes des activités intellectuelles et scientifiques
+Note d'admission = 134.5
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = oui
+Âge à l'inscription = 19
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 6
+Unités d'enseignement du 1er semestre (évaluations) = 7
+Unités d'enseignement du 1er semestre (validées) = 6
+Unités d'enseignement du 1er semestre (note) = 15.0
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 6
+Unités d'enseignement du 2e semestre (évaluations) = 8
+Unités d'enseignement du 2e semestre (approuvées) = 6
+Unités d'enseignement du 2e semestre (notes) = 14.33
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 12.4
+Taux d'inflation = 0.5
+PIB = 1.79
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.011
+P(Enrolled) = 0.116
+P(Graduate) = 0.873
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+0.782 Unités d'enseignement du 2e semestre (approuvées) = 6 (augmente le score de Graduate)
+0.429 Unités d'enseignement du 1er semestre (validées) = 6 (augmente le score de Graduate)
+0.333 Boursier = oui (augmente le score de Graduate)
+0.207 Filière = Agronomie (augmente le score de Graduate)
+0.147 Unités d'enseignement du 2e semestre (notes) = 14.33 (augmente le score de Graduate)
+0.11 Frais de scolarité à jour = oui (augmente le score de Graduate)
+0.096 Profession du père = Spécialistes des activités intellectuelles et scientifiques (augmente le score de Graduate)
+autres variables : contribution totale 0.362
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Unités d'enseignement du 2e semestre (approuvées) > 5.00 ET Boursier = oui ET Unités d'enseignement du 2e semestre (notes) > 13.33 ALORS Graduate
+precision : 0.989
+couverture : 0.067
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Unités d'enseignement du 2e semestre (approuvées) : 6.0 -> 0.0
+- Unités d'enseignement du 2e semestre (notes) : 14.33 -> 6.3
+nouvelle prediction : Dropout
+</explication_xai>
+
+===== etudiant 3764 (evaluation) =====
+<instance id="3764">
+Situation matrimoniale = célibataire
+Mode d'inscription = 2ème phase - contingent général
+Ordre d'inscription = 1
+Filière = Service social
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 125.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement de base 3e cycle (9e/10e/11e année) ou équiv.
+Diplôme du père = Enseignement de base 2e cycle (6e/7e/8e année) ou équiv.
+Profession de la mère = Techniciennes et professions de niveau intermédiaire
+Profession du père = Travailleurs qualifiés de l'industrie, de la construction et artisans
+Note d'admission = 114.9
+Personne déplacée = non
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = oui
+Âge à l'inscription = 19
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 6
+Unités d'enseignement du 1er semestre (évaluations) = 13
+Unités d'enseignement du 1er semestre (validées) = 6
+Unités d'enseignement du 1er semestre (note) = 11.5
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 6
+Unités d'enseignement du 2e semestre (évaluations) = 9
+Unités d'enseignement du 2e semestre (approuvées) = 5
+Unités d'enseignement du 2e semestre (notes) = 12.2
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 11.1
+Taux d'inflation = 0.6
+PIB = 2.02
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.026
+P(Enrolled) = 0.306
+P(Graduate) = 0.668
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+0.642 Filière = Service social (augmente le score de Graduate)
+0.429 Unités d'enseignement du 1er semestre (validées) = 6 (augmente le score de Graduate)
+0.333 Boursier = oui (augmente le score de Graduate)
+0.29 Unités d'enseignement du 2e semestre (approuvées) = 5 (augmente le score de Graduate)
+-0.224 Unités d'enseignement du 1er semestre (évaluations) = 13 (diminue le score de Graduate)
+0.11 Frais de scolarité à jour = oui (augmente le score de Graduate)
+-0.106 Profession de la mère = Techniciennes et professions de niveau intermédiaire (diminue le score de Graduate)
+autres variables : contribution totale 0.197
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Filière = Service social ET Unités d'enseignement du 1er semestre (validées) > 5.00 ET Boursier = oui ALORS Graduate
+precision : 0.981
+couverture : 0.025
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Unités d'enseignement du 2e semestre (approuvées) : 5.0 -> 0.0
+- Unités d'enseignement du 2e semestre (notes) : 12.2 -> 1.4
+nouvelle prediction : Dropout
+</explication_xai>
+
+===== etudiant 470 (evaluation) =====
+<instance id="470">
+Situation matrimoniale = célibataire
+Mode d'inscription = 2ème phase - contingent général
+Ordre d'inscription = 3
+Filière = Soins infirmiers
+Fréquentation en journée/en soirée = journée
+Diplôme antérieur = Enseignement secondaire
+Diplôme antérieur (niveau) = 144.0
+Nationalité = Portugaise ;
+Diplôme de la mère = Enseignement secondaire - 12e année de scolarité ou équiv.
+Diplôme du père = Enseignement de base 1er cycle (4e/5e année) ou équiv.
+Profession de la mère = Travailleuses non qualifiées
+Profession du père = Travailleurs non qualifiés
+Note d'admission = 126.5
+Personne déplacée = oui
+Besoins éducatifs particuliers = non
+Débiteur = non
+Frais de scolarité à jour = oui
+Sexe = femme
+Boursier = oui
+Âge à l'inscription = 20
+Étudiant international = non
+Unités d'enseignement 1er semestre (valorisées) = 0
+Unités d'enseignement 1er semestre (inscrites) = 8
+Unités d'enseignement du 1er semestre (évaluations) = 8
+Unités d'enseignement du 1er semestre (validées) = 7
+Unités d'enseignement du 1er semestre (note) = 13.49
+Unités d'enseignement du 1er semestre (sans évaluations) = 0
+Unités d'enseignement du 2e semestre (valorisées) = 0
+Unités d'enseignement du 2e semestre (inscriptions) = 8
+Unités d'enseignement du 2e semestre (évaluations) = 8
+Unités d'enseignement du 2e semestre (approuvées) = 7
+Unités d'enseignement du 2e semestre (notes) = 13.49
+Unités d'enseignement du 2e semestre (sans évaluations) = 0
+Taux de chômage = 10.8
+Taux d'inflation = 1.4
+PIB = 1.74
+</instance>
+
+<prediction classe="Graduate">
+P(Dropout) = 0.046
+P(Enrolled) = 0.163
+P(Graduate) = 0.791
+</prediction>
+
+<explication_xai methode="SHAP" classe="Graduate">
+1.273 Unités d'enseignement du 2e semestre (approuvées) = 7 (augmente le score de Graduate)
+0.758 Unités d'enseignement du 1er semestre (validées) = 7 (augmente le score de Graduate)
+-0.548 Unités d'enseignement du 2e semestre (inscriptions) = 8 (diminue le score de Graduate)
+0.333 Boursier = oui (augmente le score de Graduate)
+-0.281 Unités d'enseignement 1er semestre (inscrites) = 8 (diminue le score de Graduate)
+0.117 Unités d'enseignement du 2e semestre (notes) = 13.49 (augmente le score de Graduate)
+0.11 Frais de scolarité à jour = oui (augmente le score de Graduate)
+autres variables : contribution totale 0.037
+</explication_xai>
+
+<explication_xai methode="Anchors" classe="Graduate">
+SI Unités d'enseignement du 2e semestre (approuvées) > 6.00 ET Unités d'enseignement du 2e semestre (notes) > 13.33 ET Boursier = oui ALORS Graduate
+precision : 0.993
+couverture : 0.031
+</explication_xai>
+
+<explication_xai methode="Contrefactuel" classe_predite="Graduate" classe_visee="Dropout">
+- Frais de scolarité à jour : 1.0 -> 0.0
+- Unités d'enseignement du 1er semestre (validées) : 7.0 -> 4.0
+nouvelle prediction : Dropout
+</explication_xai>
+
