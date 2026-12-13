@@ -7,11 +7,13 @@ import joblib
 import numpy as np
 import pandas as pd
 import shap
-from Datatset_import import X_train, X_test, datamean
+import dice_ml
+from Datatset_import import X_train, X_test, datamean, numeriques, y_train
 from comparaison_modeles import Ordre
 from decodage import decoder
 from anchor import anchor_tabular
 from decodage import libelles
+from instance import pred 
 
 h = joblib.load("modeles/h.joblib")
 #on fait one-hot et la normalisation
@@ -114,3 +116,33 @@ anchors_tab = pd.DataFrame(regles)
 #on enregistre le tous dans un csv
 anchors_tab.to_csv("steps_output/etape6_anchors.csv", index=False)
 print(anchors_tab.to_string(index=False))
+
+classe_visee = { 0: 2,
+                 1:2,
+                 2:0,
+            }
+
+actionable = [
+            "Previous qualification (grade)",
+            "Admission grade",
+            "Tuition fees up to date",
+            "Curricular units 1st sem (approved)",
+            "Curricular units 1st sem (grade)",
+            "Curricular units 2nd sem (approved)",
+            "Curricular units 2nd sem (grade)",
+            ]
+
+train_df = X_train.copy()
+train_df["Target"] = y_train.map({"Dropout": 0, "Enrolled": 1, "Graduate": 2})
+
+d = dice_ml.Data(dataframe = train_df , continuous_features= numeriques , outcome_name="Target")
+m = dice_ml.Model(model=h, backend="sklearn")
+dice = dice_ml.Dice(data_interface=d,model_interface=m,method="random")
+
+
+cf_list = []
+for i in range(len(pred)) : 
+    cf_list.append(dice.generate_counterfactuals(X_test.iloc[[i]],total_CFs=1,desired_class=classe_visee[pred[i]],features_to_vary=actionable))
+
+for c in cf_list :
+    c.visualize_as_dataframe(show_only_changes=True)
