@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import shap
 import dice_ml
+import json
 from Datatset_import import X_train, X_test, datamean, numeriques, y_train
 from comparaison_modeles import Ordre
 from decodage import decoder
@@ -210,3 +211,16 @@ for id_ in sans_cf:
     meilleur["Debtor"] = 0
     proba = h.predict_proba(meilleur)[0]
     print(id_, "meilleur cas ->", Ordre[int(h.predict(meilleur)[0])], "| p_Graduate =", round(proba[2], 3))
+
+#s'il y a des probleme de format pour le json
+def good_format(x):
+    if isinstance(x,np.floating): 
+        return float(x)
+    elif isinstance(x,np.integer):
+        return round(int(x),3)
+
+#def shap_format(i):
+#id =-1
+#for i in range(15):
+#    for j in range(7):
+#        
