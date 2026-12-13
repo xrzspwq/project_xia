@@ -13,7 +13,6 @@ from comparaison_modeles import Ordre
 from decodage import decoder
 from anchor import anchor_tabular
 from decodage import libelles
-from instance import pred 
 
 h = joblib.load("modeles/h.joblib")
 #on fait one-hot et la normalisation
@@ -117,14 +116,15 @@ anchors_tab = pd.DataFrame(regles)
 anchors_tab.to_csv("steps_output/etape6_anchors.csv", index=False)
 print(anchors_tab.to_string(index=False))
 
+###############################################################################################3
+#6.3 DICE on veux savoir on change quoi pour que le model predise autre chose 
 classe_visee = { 0: 2,
                  1:2,
                  2:0,
             }
 
 actionable = [
-            "Previous qualification (grade)",
-            "Admission grade",
+            "Debtor",
             "Tuition fees up to date",
             "Curricular units 1st sem (approved)",
             "Curricular units 1st sem (grade)",
@@ -135,14 +135,78 @@ actionable = [
 train_df = X_train.copy()
 train_df["Target"] = y_train.map({"Dropout": 0, "Enrolled": 1, "Graduate": 2})
 
-d = dice_ml.Data(dataframe = train_df , continuous_features= numeriques , outcome_name="Target")
+#on prend toutes les collone not just les var numerique 
+d = dice_ml.Data(dataframe = train_df , continuous_features= cols , outcome_name="Target")
 m = dice_ml.Model(model=h, backend="sklearn")
 dice = dice_ml.Dice(data_interface=d,model_interface=m,method="random")
 
 
-cf_list = []
-for i in range(len(pred)) : 
-    cf_list.append(dice.generate_counterfactuals(X_test.iloc[[i]],total_CFs=1,desired_class=classe_visee[pred[i]],features_to_vary=actionable))
+resultats = []
 
-for c in cf_list :
-    c.visualize_as_dataframe(show_only_changes=True)
+#variables qui sont meiux quand elles montent pour passe graduate 
+monter = ["Curricular units 1st sem (approved)", "Curricular units 1st sem (grade)",
+          "Curricular units 2nd sem (approved)", "Curricular units 2nd sem (grade)",
+          "Tuition fees up to date"]
+#unites validees unites inscrites du meme semestre 
+inscrites = {"Curricular units 1st sem (approved)": "Curricular units 1st sem (enrolled)",
+             "Curricular units 2nd sem (approved)": "Curricular units 2nd sem (enrolled)"}
+maxi = {"Curricular units 1st sem (grade)": 20, "Curricular units 2nd sem (grade)": 20,
+        "Tuition fees up to date": 1, "Debtor": 1}
+
+#on prend chaque x et on regarde ce que h predit 
+for id_ in ids:
+    x = X_test.loc[[id_]]
+    p = int(h.predict(x)[0])
+    visee = classe_visee[p]
+
+    #theorie du domaine pour graduate on ne peut que sameliorer pour dropout que se degrader
+    limites = {}
+    #du coup pour chque var actionnable 
+    for c in actionable:
+        actuel = x[c].iloc[0]
+        #la notion de max pour la var enfaite ca se comprend differementpour chaque varriable 
+        haut = x[inscrites[c]].iloc[0] if c in inscrites else maxi[c]
+        if (c in monter) == (visee == 2):  
+            limites[c] = [actuel, haut]
+        else:
+            limites[c] = [0, actuel]
+
+    try:
+        cf = dice.generate_counterfactuals(x, total_CFs=1, desired_class=visee,
+                                           features_to_vary=actionable,
+                                           permitted_range=limites, random_seed=42)
+        x2 = cf.cf_examples_list[0].final_cfs_df[cols].astype(X_train.dtypes.to_dict())
+        
+        changes = []
+        for c in actionable:
+            avant = round(float(x[c].iloc[0]), 2)
+            apres = round(float(x2[c].iloc[0]), 2)
+            if avant != apres:
+                changes.append(f"{datamean[c][4]} : {avant} -> {apres}")
+        nouvelle = Ordre[int(h.predict(x2)[0])]
+    except Exception:
+        #aucun contrefactuel realiste trouve dans les limite cest aussi un resultat
+        changes = []
+        nouvelle = "aucun contrefactuel realiste"
+
+    resultats.append({"id": id_, "classe_predite": Ordre[p], "classe_visee": Ordre[visee],
+                      "changements": " ; ".join(changes), "nouvelle_prediction": nouvelle})
+#on enregistre tous dans un csv 
+dice_tab = pd.DataFrame(resultats)
+dice_tab.to_csv("steps_output/etape6_dice.csv", index=False)
+print(dice_tab.to_string(index=False))
+
+
+#verification pour ceux sans contrefactuel est ce vraiment impossible 
+#on met chaque etudiant dans le meilleur cas permis 
+sans_cf = dice_tab[dice_tab["nouvelle_prediction"] == "aucun contrefactuel realiste"]["id"]
+for id_ in sans_cf:
+    meilleur = X_test.loc[[id_]].copy()
+    for c in inscrites:
+        meilleur[c] = meilleur[inscrites[c]]            
+    meilleur["Curricular units 1st sem (grade)"] = 20
+    meilleur["Curricular units 2nd sem (grade)"] = 20
+    meilleur["Tuition fees up to date"] = 1
+    meilleur["Debtor"] = 0
+    proba = h.predict_proba(meilleur)[0]
+    print(id_, "meilleur cas ->", Ordre[int(h.predict(meilleur)[0])], "| p_Graduate =", round(proba[2], 3))

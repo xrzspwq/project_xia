@@ -1,0 +1,19 @@
+id,classe_predite,classe_visee,changements,nouvelle_prediction
+2296,Dropout,Graduate,,aucun contrefactuel realiste
+3155,Enrolled,Graduate,Unités d'enseignement du 1er semestre (validées) : 2.0 -> 5.0 ; Unités d'enseignement du 1er semestre (note) : 10.0 -> 19.0 ; Unités d'enseignement du 2e semestre (approuvées) : 3.0 -> 5.0 ; Unités d'enseignement du 2e semestre (notes) : 11.33 -> 19.2,Graduate
+890,Graduate,Dropout,Unités d'enseignement du 1er semestre (note) : 14.0 -> 12.6 ; Unités d'enseignement du 2e semestre (approuvées) : 6.0 -> 0.0,Dropout
+3423,Graduate,Dropout,Unités d'enseignement du 1er semestre (validées) : 5.0 -> 3.0 ; Unités d'enseignement du 2e semestre (notes) : 15.4 -> 6.6,Dropout
+3245,Graduate,Dropout,Unités d'enseignement du 1er semestre (note) : 12.0 -> 10.9 ; Unités d'enseignement du 2e semestre (approuvées) : 6.0 -> 1.0,Dropout
+2292,Dropout,Graduate,Unités d'enseignement du 2e semestre (approuvées) : 3.0 -> 5.0 ; Unités d'enseignement du 2e semestre (notes) : 11.33 -> 15.8,Graduate
+3103,Dropout,Graduate,Frais de scolarité à jour : 0.0 -> 1.0 ; Unités d'enseignement du 1er semestre (note) : 0.0 -> 14.4 ; Unités d'enseignement du 2e semestre (notes) : 0.0 -> 14.4,Graduate
+2289,Dropout,Graduate,,aucun contrefactuel realiste
+1859,Dropout,Graduate,,aucun contrefactuel realiste
+1153,Enrolled,Graduate,Unités d'enseignement du 1er semestre (validées) : 5.0 -> 6.0 ; Unités d'enseignement du 1er semestre (note) : 12.94 -> 18.7,Graduate
+591,Enrolled,Graduate,Unités d'enseignement du 1er semestre (validées) : 4.0 -> 7.0 ; Unités d'enseignement du 2e semestre (approuvées) : 5.0 -> 7.0,Graduate
+2373,Enrolled,Graduate,,aucun contrefactuel realiste
+4311,Enrolled,Graduate,,aucun contrefactuel realiste
+2927,Enrolled,Graduate,Unités d'enseignement du 1er semestre (validées) : 4.0 -> 5.0 ; Unités d'enseignement du 2e semestre (notes) : 10.4 -> 11.5,Graduate
+3442,Graduate,Dropout,Frais de scolarité à jour : 1.0 -> 0.0 ; Unités d'enseignement du 1er semestre (note) : 11.5 -> 1.9,Dropout
+2111,Graduate,Dropout,Unités d'enseignement du 2e semestre (approuvées) : 6.0 -> 0.0 ; Unités d'enseignement du 2e semestre (notes) : 14.33 -> 6.3,Dropout
+3764,Graduate,Dropout,Unités d'enseignement du 2e semestre (approuvées) : 5.0 -> 0.0 ; Unités d'enseignement du 2e semestre (notes) : 12.2 -> 1.4,Dropout
+470,Graduate,Dropout,Frais de scolarité à jour : 1.0 -> 0.0 ; Unités d'enseignement du 1er semestre (validées) : 7.0 -> 4.0,Dropout
