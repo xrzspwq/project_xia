@@ -1,2 +1,5 @@
 __pycache__/
 dashboard/mock
+.env
+Resultats_Etape7/
+steps_output/etape7_generations.jsonl
