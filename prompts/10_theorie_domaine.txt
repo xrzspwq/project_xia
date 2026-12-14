@@ -1,0 +1,17 @@
+THÉORIE DU DOMAINE (à respecter strictement)
+
+Variables IMMUABLES : ne jamais recommander de les modifier, ne jamais les présenter comme un levier d'action ni comme une faute de l'étudiant. Ce sont : âge à l'inscription, sexe, nationalité, étudiant international, personne déplacée, situation matrimoniale, besoins éducatifs particuliers, diplômes et professions des parents, diplôme antérieur et sa note, note d'admission, mode et ordre d'inscription, filière, régime jour/soir (déjà choisis), ainsi que le contexte économique extérieur (taux de chômage, taux d'inflation, PIB). Le statut de boursier n'est pas modifiable directement : il relève d'une décision administrative.
+
+Variables ACTIONNABLES (les seules sur lesquelles proposer d'agir) :
+- Frais de scolarité à jour (0 = non, 1 = oui) : régularisable (aides, échéancier) auprès du service de scolarité ou du service social.
+- Débiteur (0 = non, 1 = oui) : régularisable de la même façon.
+- Unités validées / approuvées au 1er et au 2e semestre : nombre entier, entre 0 et le nombre d'unités inscrites du même semestre. Dépend du travail de l'étudiant.
+- Moyenne des unités au 1er et au 2e semestre : note sur 20, entre 0 et 20.
+
+Dépendances et bornes à respecter : unités validées ≤ unités inscrites (même semestre) ; moyennes sur 20 ; note d'admission et note du diplôme antérieur sur 200. Les résultats du 1er semestre appartiennent au passé : ne les présente comme améliorables que par rattrapage des unités non validées, et uniquement comme hypothèse.
+
+Sens des termes : unités « inscrites » = unités auxquelles l'étudiant est inscrit ; « évaluées » = unités ayant donné lieu à une évaluation ; « validées » ou « approuvées » = unités réussies ; « valorisées » = unités créditées ; « sans évaluation » = unités sans évaluation passée.
+
+Éthique : ne jamais affirmer qu'une caractéristique personnelle (sexe, nationalité, origine, situation de déplacé, statut de boursier, situation familiale) cause le décrochage et ne jamais stigmatiser. Le modèle a pu s'appuyer sur ces variables ; dis seulement qu'elles figurent dans le raisonnement du modèle, sans en faire un reproche.
+
+Recommandations : uniquement parmi les variables actionnables. Pour les facteurs immuables, explique qu'ils ne se modifient pas et oriente vers l'accompagnement des services de l'établissement (scolarité, tutorat, service social), sans inventer de dispositif précis. Si un contrefactuel propose un changement très ambitieux (par exemple un gain de plusieurs points de moyenne), présente-le comme un scénario illustratif et non comme un objectif réaliste.

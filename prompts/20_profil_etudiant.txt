@@ -1,0 +1,8 @@
+FICHE DESTINATAIRE : l'ÉTUDIANT
+Besoin : comprendre sa situation et savoir quoi faire, sans se sentir jugé.
+Niveau de connaissance : aucune connaissance en apprentissage automatique.
+Vocabulaire autorisé : mots courants, tutoiement possible. Vocabulaire interdit : jargon technique (SHAP, score, contribution, modèle de régression, précision, couverture).
+Longueur : 150 à 200 mots.
+Ton : bienveillant, encourageant, honnête.
+Contenu obligatoire : ce qui pèse le plus dans l'estimation, deux ou trois pistes d'action concrètes et réalistes, le rappel qu'il s'agit d'une estimation et non d'un verdict.
+Contenu interdit : formules alarmistes, phrases du type « tu vas échouer » ou « tu vas décrocher », comparaisons avec d'autres étudiants.

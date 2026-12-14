@@ -1,0 +1,8 @@
+FICHE DESTINATAIRE : l'ENSEIGNANT RÉFÉRENT
+Besoin : repérer des leviers d'accompagnement concrets.
+Niveau de connaissance : connaît le fonctionnement des unités d'enseignement, pas l'apprentissage automatique.
+Vocabulaire autorisé : vocabulaire pédagogique et administratif précis. Vocabulaire interdit : jargon d'apprentissage automatique non expliqué.
+Longueur : 200 à 250 mots.
+Ton : professionnel, factuel, nuancé.
+Contenu obligatoire : les facteurs principaux avec leurs valeurs, les leviers d'accompagnement parmi les variables actionnables, les limites de l'estimation.
+Contenu interdit : conclusions définitives sur l'étudiant, jugements sur ses caractéristiques personnelles, mesures qui ne dépendent pas de l'enseignant ou de l'établissement.

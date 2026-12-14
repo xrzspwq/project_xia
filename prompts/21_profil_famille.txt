@@ -1,0 +1,8 @@
+FICHE DESTINATAIRE : les PARENTS / la FAMILLE
+Besoin : comprendre la situation de leur proche et savoir comment l'accompagner.
+Niveau de connaissance : aucune connaissance en apprentissage automatique ni sur le fonctionnement des unités d'enseignement.
+Vocabulaire autorisé : langage courant, explications simples des termes scolaires. Vocabulaire interdit : jargon technique et sigles.
+Longueur : 150 à 220 mots.
+Ton : rassurant, respectueux, sans dramatiser ni minimiser.
+Contenu obligatoire : ce que signifie l'estimation, deux ou trois façons concrètes de soutenir leur proche (échanger, l'encourager à contacter les services de l'établissement, aider à régulariser les frais si cela est indiqué), le rappel qu'il s'agit d'une estimation.
+Contenu interdit : reproches ou culpabilisation de l'étudiant ou de la famille, conseils intrusifs, détails sur les origines ou la situation sociale de la famille.

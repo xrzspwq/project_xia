@@ -1,0 +1,7 @@
+Explique la prédiction ci-dessous en suivant le format demandé.
+<modele_h>
+{modele}
+</modele_h>
+{instance}
+{prediction}
+{xai}
