@@ -57,7 +57,7 @@ def load_evals(path):
 
 
 inst, dec, shap, anchors = load_base()
-gen_path, gen_mock = pick(STEPS / "generations.jsonl", MOCK / "generations.jsonl")   # generations.jsonl is step 7
+gen_path = (STEPS / "etape7_generations.jsonl")
 ev_path, ev_mock = pick(STEPS / "evaluations.jsonl", MOCK / "evaluations.jsonl")     # evaluations.jsonl is step 8
 cf_path = (STEPS / "etape6_dice.csv")
 gens = {(r["id_test"], r["methode_xai"], r["generateur"], r["niveau"], r["profil"]): r for r in load_jsonl(gen_path)}
@@ -65,7 +65,7 @@ evals_raw = {(r["id_test"], r["methode_xai"], r["generateur"], r["niveau"], r["p
 ev_df = load_evals(ev_path)
 
 st.title("Prédire et expliquer le décrochage étudiant")
-mocks = [n for n, m in [("explications LLM", gen_mock), ("évaluations du juge", ev_mock)] if m]
+mocks = [n for n, m in [("évaluations du juge", ev_mock)] if m]
 if mocks:
     st.warning("Données FACTICES affichées pour : " + ", ".join(mocks))
 

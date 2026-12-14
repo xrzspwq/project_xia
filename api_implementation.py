@@ -264,10 +264,19 @@ def cle_cache(version, generateur, modele, systeme, demande, max_tokens):
     return hashlib.sha256(signature.encode('utf-8')).hexdigest()
 
 
-def exporter(journal_path, jeu, version, ids_attendus, generateurs, modeles):
-    """Construit la table finale (une ligne par combinaison, succès uniquement, version de prompt courante)."""
+def exporter(journal_path, jeu, version, ids_tous):
+    """Construit la table finale (une ligne par combinaison, succès uniquement, version de prompt courante).
+
+    Le nombre attendu ne dépend PAS des options de l'exécution (--generateur, --limit, --methodes) :
+    c'est toujours toutes les instances du jeu x toutes les méthodes x tous les fournisseurs x tous les niveaux/profils.
+    """
+    # Modèle courant de chaque fournisseur, lu dans .env : les anciennes réponses d'un autre modèle sont ignorées.
+    courants = {g: os.getenv(f['modele']) for g, f in FOURNISSEURS.items()}
     lignes = [json.loads(l) for l in journal_path.read_text(encoding='utf-8').splitlines() if l.strip()]
-    ok = [l for l in lignes if not l.get('erreur') and l.get('reponse') and l.get('version_prompt') == version]
+    ok = [l for l in lignes
+          if not l.get('erreur') and l.get('reponse') and l.get('version_prompt') == version
+          and l.get('generateur') in FOURNISSEURS
+          and (not courants[l['generateur']] or l.get('modele') == courants[l['generateur']])]
     table = {}
     for l in ok:                                                # la dernière réponse réussie gagne
         k = (l['id_test'], l['methode_xai'], l['niveau'], l['profil'], l['generateur'], l['modele'])
@@ -281,11 +290,18 @@ def exporter(journal_path, jeu, version, ids_attendus, generateurs, modeles):
         for l in finales:
             f.write(json.dumps(l, ensure_ascii=False, default=str) + '\n')
     pd.DataFrame(finales).to_csv(SORTIE / f'generations_{jeu}.csv', index=False, encoding='utf-8-sig')
-    attendu = len(ids_attendus) * len(METHODES) * len(generateurs) * len(TACHES)
+
+    par_fournisseur = len(ids_tous) * len(METHODES) * len(TACHES)       # 15 x 3 x 5 = 225
+    attendu = par_fournisseur * len(FOURNISSEURS)                       # 225 x 3 = 675
     print(f'\nExport : {len(finales)} / {attendu} générations réussies -> {cible}')
+    for g in FOURNISSEURS:
+        n = sum(1 for l in finales if l['generateur'] == g)
+        print(f'   {g:<11} {n:>4} / {par_fournisseur}   ({courants[g] or "modèle non défini"})')
     manquantes = attendu - len(finales)
-    if manquantes:
+    if manquantes > 0:
         print(f'{manquantes} manquantes : relancer le script (le cache évite de refaire les appels réussis).')
+    else:
+        print('Campagne terminée : toutes les générations sont présentes.')
 
 
 def main():
@@ -313,6 +329,7 @@ def main():
     serial = json.loads((STEPS / 'etape6_serialisation.json').read_text(encoding='utf-8'))
     ids = [k for k, v in serial.items()
            if (v.get('groupe') == 'mise_au_point') == (args.jeu == 'mise_au_point')]
+    ids_tous = list(ids)                                        # toutes les instances du jeu, pour le total attendu
     if args.limit:
         ids = ids[:args.limit]
     if not ids:
@@ -404,7 +421,7 @@ def main():
         except Plafond:
             print(f'Plafond de {args.max_appels} appels atteint : arrêt.')
 
-    exporter(journal_path, args.jeu, version, ids, generateurs, modeles)
+    exporter(journal_path, args.jeu, version, ids_tous)
 
 
 if __name__ == '__main__':
