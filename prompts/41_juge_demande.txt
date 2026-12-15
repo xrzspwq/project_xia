@@ -1,0 +1,19 @@
+Évalue l'explication ci-dessous selon tes consignes.
+
+<reference>
+{instance}
+{prediction}
+{xai}
+</reference>
+
+<theorie_domaine>
+{theorie}
+</theorie_domaine>
+
+<profil_destinataire>
+{profil}
+</profil_destinataire>
+
+<explication_a_evaluer>
+{explication}
+</explication_a_evaluer>

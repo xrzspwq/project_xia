@@ -147,7 +147,7 @@ with tab1:
     else:
         cols = st.columns(len(CRITERES))
         for col, (k, lbl) in zip(cols, CRITERES.items()):
-            col.metric(lbl, f"{e['notes'][k]}/5")
+            col.metric(lbl, "n/a" if e['notes'][k] is None else f"{e['notes'][k]}/5")
         aff = pd.DataFrame(e["affirmations"])
         ok = (aff["verdict"] == "correcte").sum()
         ver = aff["verdict"].isin(["correcte", "incorrecte"]).sum()
