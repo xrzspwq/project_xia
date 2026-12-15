@@ -35,6 +35,7 @@ import pandas as pd
 from sklearn.base import clone
 import matplotlib.pyplot as plt
 import os
+import ast
 
 #validation croise stratifie 5 folds mme graine 42 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -120,17 +121,50 @@ boosting = Pipeline([
 reg_lin = Pipeline([("pretraitement", encodeur_normalise),
                      ("modele", RegLinClassifieur())])
 
-#on mets les meilleur hyperparametre trouve par recherche_hp
-reg_log_hp  = clone(reg_log).set_params(modele__C=0.1)
-mlp_hp      = clone(mlp).set_params(modele__activation="tanh", modele__alpha=1.0,
-                                       modele__hidden_layer_sizes=(100,),
-                                       modele__learning_rate_init=0.001, modele__max_iter=3000)
-knn_hp      = clone(knn).set_params(modele__n_neighbors=5, modele__weights="distance", modele__p=2)
-svm_hp      = clone(svm).set_params(modele__estimator__C=30, modele__estimator__gamma=0.001)
-DTreeC_hp   = clone(DTreeC).set_params(modele__criterion="entropy", modele__max_depth=7,
-                                          modele__min_samples_leaf=25, modele__class_weight=None)
-RForestC_hp = clone(RForestC).set_params(modele__n_estimators=300, modele__max_features="sqrt")
-boosting_hp = clone(boosting).set_params(modele__learning_rate=0.05, modele__max_depth=6,
+
+#reg_log_hp : Pipeline
+#mlp_hp : Pipeline
+#knn_hp : Pipeline
+#svm_hp : Pipeline
+#DTreeC_hp : Pipeline
+#RForestC_hp : Pipeline
+#boosting_hp : Pipeline
+
+
+Path = os.path.isfile("./best_param_models.csv")
+if Path == True :
+    #on mets les meilleur hyperparametre trouve par recherche_hp
+    bpm = pd.read_csv("./best_param_models.csv")
+    for i,j in bpm[["modele","best_params"]].iterrows():
+        print(j["modele"],"----",j["best_params"])
+        tmp = ast.literal_eval(j["best_params"])
+        print(type(tmp),tmp)
+        if j["modele"] == "Forêt aléatoire":
+            RForestC_hp = clone(RForestC).set_params(**tmp)
+        elif j["modele"] == "Gradient boosting":
+            boosting_hp = clone(boosting).set_params(**tmp)
+        elif j["modele"] == "SVM a noyeau RBF":
+            svm_hp      = clone(svm).set_params(**tmp)
+        elif j["modele"] == "regression logistique":
+            reg_log_hp  = clone(reg_log).set_params(**tmp)
+        elif j["modele"] == "Reseau de neurone":
+            mlp_hp      = clone(mlp).set_params(**tmp)
+        elif j["modele"] == "Arbre de décision":
+            DTreeC_hp   = clone(DTreeC).set_params(**tmp)
+        elif j["modele"] == "Les k plus proche voisin":
+            knn_hp      = clone(knn).set_params(**tmp)
+else:
+    #Meilleur hp trouvée
+    reg_log_hp  = clone(reg_log).set_params(modele__C=0.1)
+    mlp_hp      = clone(mlp).set_params(modele__activation="tanh", modele__alpha=1.0,
+                                           modele__hidden_layer_sizes=(100,),
+                                           modele__learning_rate_init=0.001, modele__max_iter=3000)
+    knn_hp      = clone(knn).set_params(modele__n_neighbors=5, modele__weights="distance", modele__p=2)
+    svm_hp      = clone(svm).set_params(modele__estimator__C=30, modele__estimator__gamma=0.001)
+    DTreeC_hp   = clone(DTreeC).set_params(modele__criterion="entropy", modele__max_depth=7,
+                                              modele__min_samples_leaf=25, modele__class_weight=None)
+    RForestC_hp = clone(RForestC).set_params(modele__n_estimators=300, modele__max_features="sqrt")
+    boosting_hp = clone(boosting).set_params(modele__learning_rate=0.05, modele__max_depth=6,
                                             modele__max_iter=100)
 
 
