@@ -3,7 +3,6 @@
 # DASHBOARD : – Streamlit.   
 # launch :  streamlit run dashboard/app.py
 
-Lit les VRAIS fichiers s'ils existent, sinon les données FACTICES (mock)
 
 """
 import json
