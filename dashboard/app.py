@@ -14,19 +14,12 @@ import streamlit as st
 
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parent / "steps_output"
-MOCK = HERE / "mock"
 METHODES = {"Attribution (SHAP)": "SHAP", "Règles (Anchors)": "Anchors", "Contrefactuel (DiCE)": "DiCE"}
 CRITERES = {"fidelite": "Fidélité", "absence_hallucination": "Absence d'hallucination",
             "respect_domaine": "Théorie du domaine", "adequation_profil": "Adéquation au profil",
             "actionnabilite": "Actionnabilité"}
 
 st.set_page_config(page_title="XAI – Décrochage étudiant", layout="wide")
-
-
-def pick(real, mock):
-    """Fichier réel s'il existe, sinon factice. Renvoie (chemin, est_factice)."""
-    return (real, False) if real.exists() else (mock, True)
-
 
 @st.cache_data
 def load_jsonl(path):
@@ -58,16 +51,13 @@ def load_evals(path):
 
 inst, dec, shap, anchors = load_base()
 gen_path = (STEPS / "etape7_generations.jsonl")
-ev_path, ev_mock = pick(STEPS / "evaluations.jsonl", MOCK / "evaluations.jsonl")     # evaluations.jsonl is step 8
+ev_path = (STEPS / "etape8_evaluations.jsonl")
 cf_path = (STEPS / "etape6_dice.csv")
 gens = {(r["id_test"], r["methode_xai"], r["generateur"], r["niveau"], r["profil"]): r for r in load_jsonl(gen_path)}
 evals_raw = {(r["id_test"], r["methode_xai"], r["generateur"], r["niveau"], r["profil"]): r for r in load_jsonl(ev_path)}
 ev_df = load_evals(ev_path)
 
 st.title("Prédire et expliquer le décrochage étudiant")
-mocks = [n for n, m in [("évaluations du juge", ev_mock)] if m]
-if mocks:
-    st.warning("Données FACTICES affichées pour : " + ", ".join(mocks))
 
 #--- SideBar -----------------------------------------------------------------------------------------------------------
 st.sidebar.header("Sélection")
