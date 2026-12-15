@@ -44,8 +44,8 @@ Toutes les graines aléatoires sont fixées (`random_state=42`, `np.random.seed(
 | 4 | `python3 choix_modele.py` | équité entre groupes, tableau de décision | `steps_output/etape4_equite.csv`, `steps_output/etape4_decision.csv` |
 | 5 | `python3 instance.py` | entraînement final de h, tirage des 15 + 3 instances, tableau décodé | `modeles/h.joblib`, `steps_output/etape5_*.csv` |
 | 6 | `python3 explic.py` | SHAP, Anchors, DiCE, sérialisation des explications | `steps_output/etape6_shap.csv`, `etape6_anchors.csv`, `etape6_dice.csv`, `etape6_serialisation.json` |
-| 7 | `python3 Etape7.py` | génération des explications par les 3 LLMs (N1, N2, N3), avec cache et journal des appels | `Resultats_Etape7/`, `steps_output/etape7_generations.jsonl` |
-| 8 | `[à vérifier : script du juge]` | évaluation par le LLM-juge, validation humaine | `Analyse_indicateurs_Etape8_5.xlsx` |
+| 7 | `python api_implementation.py --generateur groq --max-appels 225` `python api_implementation.py --generateur gemini --max-appels 225` `python api_implementation.py --generateur openrouter --max-appels 225` | génération des explications par les 3 LLMs (N1, N2, N3), avec cache et journal des appels | `Resultats_Etape7/`, `steps_output/etape7_generations.jsonl` |
+| 8 | `python Etape8_juge.py --max-appels 675` | évaluation par le LLM-juge, validation humaine | `Resultats_Etape8/`, `steps_output/etape8_evaluations.jsonl` |
 | 9 | `python3 Etape9_cas_usage_synthetique.py` | cas d'usage synthétique (un étudiant, trois destinataires) | `Etape9_cas_usage_synthetique.html` |
 
 Les étapes dépendent les unes des autres : lancer les scripts dans l'ordre du tableau. `recherche_hp.py` prend plusieurs minutes ; ses résultats sont déjà dans `All_hp_tested/`.
@@ -60,7 +60,7 @@ h = joblib.load("modeles/h.joblib")
 ## Tableau de bord
 
 ```bash
-[à vérifier] streamlit run dashboard/app.py
+streamlit run dashboard/app.py
 ```
 
 `dashboard/make_mock_data.py` génère des données fictives pour tester l'interface : [à vérifier] le tableau de bord final doit utiliser les vrais résultats des étapes 5 à 8.
@@ -75,15 +75,16 @@ choix_modele.py                 étape 4 : équité et choix de h
 instance.py                     étape 5 : h final et instances à expliquer
 decodage.py                     codes -> libellés lisibles (utilisé aux étapes 5 et 6)
 explic.py                       étape 6 : SHAP, Anchors, DiCE, sérialisation
-api_implementation.py           client commun pour les API des LLMs
 lister_modeles.py               liste les modèles disponibles chez chaque fournisseur
-Etape7.py                       étape 7 : génération des explications par les LLMs
+api_implementation.py           étape 7 : génération des explications par les LLMs
+Etape8_juge.py                  étape 8 : jugement de l'étape 7 par un llm juge
 Etape9_cas_usage_synthetique.py étape 9 : cas d'usage synthétique
 dashboard/                      tableau de bord interactif
 prompts/                        prompts versionnés (système, théorie du domaine, profils, demande)
 modeles/                        modèle h sauvegardé
-steps_output/                   résultats (CSV, JSON) des étapes 1 à 7
-Resultats_Etape7/               générations des LLMs et journaux des appels (JSONL)
+steps_output/                   résultats (CSV, JSON) des étapes 1 à 8
+Resultats_Etape7/               générations des LLMs et journaux des appels (JSONL et csv)
+Resultats_Etape8/               générations du LLM juge et journaux des appels (JSONL et csv)
 All_hp_tested/                  toutes les combinaisons d'hyperparamètres testées
 figures/                        graphiques
 Analyse_indicateurs_Etape8_5.xlsx  analyse de l'évaluation (juge et validation humaine)
@@ -95,3 +96,9 @@ Analyse_indicateurs_Etape8_5.xlsx  analyse de l'évaluation (juge et validation 
 - **SHAP** : `LinearExplainer` (exact pour un modèle linéaire), top 7 des variables pour la classe prédite.
 - **Anchors** : `anchor-exp`, seuil de précision 0,95.
 - **DiCE** : méthode `random`, uniquement sur les variables actionnables, avec des limites réalistes par étudiant (unités validées ≤ unités inscrites, notes ≤ 20, changements dans le bon sens).
+
+## Etape 7 commandes 
+- `python api_implementation.py --jeu mise_au_point --generateur gemini`    mise au point des prompts (3 instances)
+- `python api_implementation.py --dry-run --limit 1`                        voir les prompts sans appeler d'API
+- `python api_implementation.py --generateur gemini --max-appels 150`       faire 150 générations avec gemini
+- `python lister_modeles.py`                                               lister les models disponible avec les clé dans .env
